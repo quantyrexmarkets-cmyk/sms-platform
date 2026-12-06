@@ -3,302 +3,383 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SMSHub — Instant Non-VoIP Virtual Numbers for SMS Verification</title>
-  <!-- Tailwind CSS -->
+  <title>NexusSMS — Enterprise Virtual Numbers & Instant OTP Cloud</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Phosphor Icons -->
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-emerald-500 selection:text-black">
+<body class="selection:bg-blue-500 selection:text-white relative">
 
-  <!-- ================= NAVBAR ================= -->
-  <header class="border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-xl sticky top-0 z-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      
-      <!-- Brand Logo -->
-      <a href="#" class="flex items-center gap-2.5">
-        <div class="h-10 w-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-cyan-500 flex items-center justify-center text-slate-950 font-black text-xl shadow-lg shadow-emerald-500/20">
-          <i class="ph-bold ph-chat-teardrop-dots"></i>
+  <!-- Ambient Top Spotlight -->
+  <div class="fixed inset-0 bg-grid-pattern pointer-events-none z-0"></div>
+  <div class="fixed -top-40 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-blue-600/20 rounded-full blur-[130px] pointer-events-none z-0"></div>
+
+  <!-- FLOATING NAVBAR -->
+  <header class="sticky top-0 z-50 border-b border-white/[0.07] bg-[#030712]/75 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="h-11 w-11 rounded-2xl btn-glow flex items-center justify-center text-white text-2xl">
+          <i class="ph-bold ph-shield-checkered"></i>
         </div>
         <div>
-          <span class="font-extrabold text-xl tracking-tight bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">SMSHub</span>
-          <span class="text-[10px] text-slate-400 font-mono block -mt-1 font-semibold">VERIFICATION CLOUD</span>
+          <div class="flex items-center gap-1.5">
+            <span class="font-extrabold text-xl tracking-tight text-white">Nexus<span class="text-blue-500">SMS</span></span>
+            <span class="text-[10px] font-mono uppercase bg-blue-500/10 text-blue-400 border border-blue-500/25 px-1.5 py-0.5 rounded-md font-bold">PRO</span>
+          </div>
+          <span class="text-[11px] text-slate-400 block -mt-0.5 font-medium">Global Non-VoIP Cloud</span>
         </div>
       </a>
 
-      <!-- Desktop Nav Links -->
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
-        <a href="#services" class="hover:text-emerald-400 transition">Services & Pricing</a>
-        <a href="#how-it-works" class="hover:text-emerald-400 transition">How It Works</a>
-        <a href="#features" class="hover:text-emerald-400 transition">Features</a>
-        <a href="#faq" class="hover:text-emerald-400 transition">FAQ</a>
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-300">
+        <a href="#services" class="hover:text-blue-400 transition">Live Inventory</a>
+        <a href="#features" class="hover:text-blue-400 transition">Architecture</a>
+        <a href="#how-it-works" class="hover:text-blue-400 transition">Workflow</a>
+        <a href="#faq" class="hover:text-blue-400 transition">FAQ</a>
       </nav>
 
-      <!-- User / Auth Nav State -->
       <div id="navUserState" class="flex items-center gap-3">
-        <button onclick="openAuthModal('login')" class="text-sm font-bold text-slate-300 hover:text-white px-3 py-2 transition">Sign In</button>
-        <button onclick="openAuthModal('register')" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm px-4 py-2 rounded-xl transition shadow-lg shadow-emerald-500/20">Get Started</button>
+        <button onclick="openAuthModal('login')" class="text-sm font-semibold text-slate-300 hover:text-white px-4 py-2.5 transition">Sign In</button>
+        <button onclick="openAuthModal('register')" class="btn-glow text-white font-bold text-sm px-5 py-2.5 rounded-xl flex items-center gap-1.5">
+          <span>Launch Console</span>
+          <i class="ph-bold ph-arrow-up-right"></i>
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- ================= LANDING PAGE VIEW ================= -->
-  <div id="landingView">
+  <!-- LANDING PAGE VIEW -->
+  <div id="landingView" class="relative z-10">
 
     <!-- HERO SECTION -->
-    <section class="relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-32">
-      <!-- Glow Gradients -->
-      <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="absolute top-1/3 left-1/3 w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-8">
+    <section class="pt-12 pb-24 lg:pt-20 lg:pb-32 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
         
-        <!-- Live Pill Badge -->
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900 border border-emerald-500/30 text-emerald-400 text-xs font-mono font-bold tracking-wide shadow-inner">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-          <span>MULTI-CARRIER FAILOVER V2.0 ACTIVE</span>
+        <div class="lg:col-span-7 space-y-8 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-blue-950/60 border border-blue-500/30 text-blue-300 text-xs font-semibold shadow-lg">
+            <span class="flex h-2 w-2 relative">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+            </span>
+            <span>Multi-Provider Carrier Routing Engine v2.4</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-6xl lg:text-[64px] font-extrabold tracking-tight text-white leading-[1.08]">
+            Instant Virtual Numbers for <span class="bg-gradient-to-r from-blue-400 via-indigo-300 to-sky-400 bg-clip-text text-transparent">Global OTP Verification.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
+            Bypass SMS verification bottlenecks in seconds. Access clean, private non-VoIP mobile numbers across 150+ countries for WhatsApp, Telegram, OpenAI, Google, and more.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <button onclick="openAuthModal('register')" class="w-full sm:w-auto px-8 py-4 rounded-2xl btn-glow text-white font-bold text-base flex items-center justify-center gap-2.5">
+              <span>Get Instant Number</span>
+              <i class="ph-bold ph-lightning text-lg"></i>
+            </button>
+            <a href="#services" class="w-full sm:w-auto px-7 py-4 rounded-2xl glass-card hover:border-blue-500/40 text-slate-200 font-semibold text-base transition flex items-center justify-center gap-2">
+              <i class="ph-bold ph-globe-hemisphere-west text-blue-400 text-lg"></i>
+              <span>Explore Live Rates</span>
+            </a>
+          </div>
+
+          <div class="pt-6 grid grid-cols-3 gap-6 border-t border-white/[0.08] max-w-lg mx-auto lg:mx-0">
+            <div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-white font-mono">1.8s</div>
+              <div class="text-xs text-slate-400 mt-0.5">Avg. OTP Speed</div>
+            </div>
+            <div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-blue-400 font-mono">99.4%</div>
+              <div class="text-xs text-slate-400 mt-0.5">Success Rate</div>
+            </div>
+            <div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-indigo-400 font-mono">100%</div>
+              <div class="text-xs text-slate-400 mt-0.5">Auto-Refunds</div>
+            </div>
+          </div>
         </div>
 
-        <!-- Headline -->
-        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight max-w-4xl mx-auto leading-[1.1]">
-          Bypass SMS Verification <br>
-          <span class="bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent">In Under 3 Seconds.</span>
-        </h1>
+        <!-- Terminal Preview -->
+        <div class="lg:col-span-5 relative">
+          <div class="absolute -inset-4 bg-gradient-to-tr from-blue-600/25 to-indigo-600/20 rounded-3xl blur-2xl pointer-events-none"></div>
+          
+          <div class="glass-card rounded-3xl p-6 space-y-5 relative animate-float">
+            <div class="flex items-center justify-between border-b border-white/[0.07] pb-4">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                <span class="text-xs text-slate-400 font-mono ml-2">live_activation.sh</span>
+              </div>
+              <span class="text-[11px] font-mono bg-blue-500/15 text-blue-400 border border-blue-500/30 px-2.5 py-0.5 rounded-full font-bold">CONNECTED</span>
+            </div>
 
-        <!-- Subheadline -->
-        <p class="text-base sm:text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed">
-          Temporary virtual and real non-VoIP numbers for WhatsApp, Telegram, Google, ChatGPT, TikTok, and 100+ services. Instant auto-refunds if code isn't received.
-        </p>
+            <div class="bg-[#050A18] border border-white/[0.07] rounded-2xl p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-9 h-9 rounded-xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400 text-xl">
+                    <i class="ph-bold ph-whatsapp-logo"></i>
+                  </div>
+                  <div>
+                    <div class="text-xs font-bold text-white">WhatsApp Business</div>
+                    <div class="text-[11px] text-slate-400 font-mono">United States (+1) • Non-VoIP</div>
+                  </div>
+                </div>
+                <span class="text-xs font-mono font-bold text-blue-400">$0.50</span>
+              </div>
 
-        <!-- CTA Buttons -->
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
-          <button onclick="openAuthModal('register')" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-base transition shadow-xl shadow-emerald-500/25 active:scale-95 flex items-center justify-center gap-2">
-            <span>Buy Verification Number</span>
-            <i class="ph-bold ph-arrow-right"></i>
-          </button>
-          <a href="#services" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-800 font-bold text-base transition flex items-center justify-center gap-2">
-            <i class="ph-bold ph-currency-dollar text-emerald-400"></i>
-            <span>View Live Prices</span>
-          </a>
-        </div>
+              <div class="flex items-center justify-between bg-slate-900/90 px-3.5 py-2.5 rounded-xl border border-white/[0.05]">
+                <div>
+                  <span class="text-[10px] text-slate-500 font-mono block">ASSIGNED NUMBER</span>
+                  <span class="text-sm font-bold text-white font-mono tracking-wide">+1 (305) 894-2109</span>
+                </div>
+                <span class="text-xs text-blue-400 font-semibold flex items-center gap-1">
+                  <i class="ph-bold ph-check-circle"></i> Active
+                </span>
+              </div>
+            </div>
 
-        <!-- Trust Features Bar -->
-        <div class="pt-12 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-4xl mx-auto border-t border-slate-800/80">
-          <div class="text-left p-3">
-            <div class="text-2xl font-black text-white font-mono">&lt; 3.2s</div>
-            <div class="text-xs text-slate-400">Average OTP Delivery</div>
-          </div>
-          <div class="text-left p-3">
-            <div class="text-2xl font-black text-emerald-400 font-mono">100%</div>
-            <div class="text-xs text-slate-400">Auto-Refund Guarantee</div>
-          </div>
-          <div class="text-left p-3">
-            <div class="text-2xl font-black text-cyan-400 font-mono">150+</div>
-            <div class="text-xs text-slate-400">Global Countries</div>
-          </div>
-          <div class="text-left p-3">
-            <div class="text-2xl font-black text-teal-400 font-mono">500k+</div>
-            <div class="text-xs text-slate-400">Verifications Completed</div>
+            <div class="bg-gradient-to-r from-blue-950/70 via-indigo-950/50 to-slate-900 border border-blue-500/40 rounded-2xl p-4 space-y-2 shadow-lg shadow-blue-950/50">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-mono uppercase tracking-wider text-blue-300 font-bold flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-blue-400 animate-ping"></span>
+                  SMS RECEIVED
+                </span>
+                <span class="text-[10px] font-mono text-slate-400">Just now</span>
+              </div>
+              <p class="text-xs text-slate-300 font-mono">Your WhatsApp verification code is: <span class="text-white font-bold underline">849-201</span>.</p>
+              <div class="pt-2 flex items-center justify-between">
+                <div class="text-2xl font-extrabold text-blue-400 font-mono tracking-widest">849201</div>
+                <button onclick="openAuthModal('register')" class="bg-blue-500 hover:bg-blue-400 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
+                  <i class="ph-bold ph-copy"></i> Try Live Now
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between text-[11px] text-slate-400 pt-1 font-mono">
+              <span>Carrier: AT&T / T-Mobile GSM</span>
+              <span class="text-emerald-400 flex items-center gap-1"><i class="ph-fill ph-shield-check"></i> Refund Protected</span>
+            </div>
           </div>
         </div>
 
       </div>
     </section>
-
-    <!-- LIVE PRICING & SERVICES SECTION -->
-    <section id="services" class="py-20 border-t border-slate-900 bg-slate-950/50">
+    <!-- SERVICES SECTION -->
+    <section id="services" class="py-20 border-t border-white/[0.06] bg-[#050A18]/60">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        
-        <div class="text-center space-y-3">
-          <h2 class="text-3xl font-extrabold text-white">Popular Verification Services</h2>
-          <p class="text-sm text-slate-400 max-w-xl mx-auto">Instant stock replenished automatically every 10 seconds.</p>
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-widest text-blue-400 font-bold">Real-Time Inventory</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">Supported Verification Services</h2>
+          </div>
+          <p class="text-sm text-slate-400 max-w-md">Wholesale pricing with automatic failover between 5SIM and SMS-Activate pools.</p>
         </div>
-
-        <div id="landingServicesGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-          <!-- Populated by JS -->
-        </div>
-
+        <div id="landingServicesGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4"></div>
       </div>
     </section>
 
-    <!-- HOW IT WORKS SECTION -->
-    <section id="how-it-works" class="py-20 border-t border-slate-900">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-        
-        <div class="text-center space-y-3">
-          <span class="text-xs font-mono font-bold text-emerald-400 tracking-wider uppercase">Frictionless Flow</span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-white">How It Works in 3 Steps</h2>
+    <!-- BENTO FEATURES -->
+    <section id="features" class="py-24 border-t border-white/[0.06]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+        <div class="text-center max-w-2xl mx-auto space-y-3">
+          <span class="text-xs font-mono uppercase tracking-widest text-blue-400 font-bold">Enterprise Grade</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Engineered for Zero Friction</h2>
+          <p class="text-sm text-slate-400">Built with multi-provider redundancy so you never wait on a dead number.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="glass-card glass-card-hover rounded-3xl p-7 space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-blue-500/15 border border-blue-500/30 text-blue-400 flex items-center justify-center text-2xl">
+              <i class="ph-bold ph-arrows-split"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white">Dual-Provider Failover</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">If primary pool numbers run low, our backend switches to secondary carrier pools automatically.</p>
+          </div>
+
+          <div class="glass-card glass-card-hover rounded-3xl p-7 space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-400 flex items-center justify-center text-2xl">
+              <i class="ph-bold ph-clock-counter-clockwise"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white">Automated Refund Daemon</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">Never pay for an unreceived SMS. Cancel anytime or let our 15-minute watchdog refund your balance automatically.</p>
+          </div>
+
+          <div class="glass-card glass-card-hover rounded-3xl p-7 space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-500/30 text-sky-400 flex items-center justify-center text-2xl">
+              <i class="ph-bold ph-sim-card"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white">Clean Non-VoIP SIMs</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">High-reputation physical carrier numbers guarantee codes bypass strict security checks smoothly.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how-it-works" class="py-20 border-t border-white/[0.06] bg-[#050A18]/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+        <div class="text-center space-y-2">
+          <span class="text-xs font-mono uppercase tracking-widest text-blue-400 font-bold">Workflow</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white">How NexusSMS Works</h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-          
-          <div class="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-6 relative space-y-4">
-            <span class="text-4xl font-black text-slate-800 font-mono absolute top-4 right-6">01</span>
-            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center text-2xl font-bold">
-              <i class="ph-bold ph-globe-hemisphere-west"></i>
-            </div>
-            <h3 class="text-xl font-bold text-white">Select Service & Country</h3>
-            <p class="text-sm text-slate-400 leading-relaxed">Choose WhatsApp, Telegram, Google, OpenAI, etc. and select your target country.</p>
+          <div class="glass-card rounded-3xl p-7 relative">
+            <span class="text-5xl font-black text-blue-500/15 font-mono absolute top-5 right-6">01</span>
+            <div class="text-blue-400 font-mono text-xs font-bold mb-2">STEP ONE</div>
+            <h4 class="text-lg font-bold text-white mb-2">Create Account & Top-Up</h4>
+            <p class="text-sm text-slate-400">Sign up in seconds and get instant testing balance to try out activations right away.</p>
           </div>
-
-          <div class="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-6 relative space-y-4">
-            <span class="text-4xl font-black text-slate-800 font-mono absolute top-4 right-6">02</span>
-            <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center text-2xl font-bold">
-              <i class="ph-bold ph-device-mobile"></i>
-            </div>
-            <h3 class="text-xl font-bold text-white">Copy Instant Number</h3>
-            <p class="text-sm text-slate-400 leading-relaxed">Receive your dedicated virtual number instantly and enter it on the target app.</p>
+          <div class="glass-card rounded-3xl p-7 relative">
+            <span class="text-5xl font-black text-blue-500/15 font-mono absolute top-5 right-6">02</span>
+            <div class="text-blue-400 font-mono text-xs font-bold mb-2">STEP TWO</div>
+            <h4 class="text-lg font-bold text-white mb-2">Select Service & Country</h4>
+            <p class="text-sm text-slate-400">Pick WhatsApp, OpenAI, Telegram, etc. and get an exclusive number assigned.</p>
           </div>
-
-          <div class="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-6 relative space-y-4">
-            <span class="text-4xl font-black text-slate-800 font-mono absolute top-4 right-6">03</span>
-            <div class="w-12 h-12 rounded-xl bg-teal-500/10 border border-teal-500/20 text-teal-400 flex items-center justify-center text-2xl font-bold">
-              <i class="ph-bold ph-shield-check"></i>
-            </div>
-            <h3 class="text-xl font-bold text-white">Receive SMS or Auto-Refund</h3>
-            <p class="text-sm text-slate-400 leading-relaxed">Your OTP code displays live. If no code arrives within 15 mins, you are refunded 100%.</p>
+          <div class="glass-card rounded-3xl p-7 relative">
+            <span class="text-5xl font-black text-blue-500/15 font-mono absolute top-5 right-6">03</span>
+            <div class="text-blue-400 font-mono text-xs font-bold mb-2">STEP THREE</div>
+            <h4 class="text-lg font-bold text-white mb-2">Copy Instant OTP Code</h4>
+            <p class="text-sm text-slate-400">Our real-time poller delivers your incoming verification code right to your screen.</p>
           </div>
-
         </div>
-
       </div>
     </section>
 
-    <!-- FAQ SECTION -->
-    <section id="faq" class="py-20 border-t border-slate-900 bg-slate-950/50">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        <div class="text-center space-y-3">
+    <!-- FAQ -->
+    <section id="faq" class="py-20 border-t border-white/[0.06]">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="text-center space-y-2">
           <h2 class="text-3xl font-extrabold text-white">Frequently Asked Questions</h2>
-          <p class="text-sm text-slate-400">Everything you need to know about our SMS verification service.</p>
+          <p class="text-sm text-slate-400">Quick answers to common questions.</p>
         </div>
 
         <div class="space-y-4">
-          <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-5 space-y-2">
-            <h4 class="font-bold text-white text-base">What happens if I don't receive an SMS?</h4>
-            <p class="text-sm text-slate-400">You are never charged for unreceived messages. You can click 'Cancel & Refund' anytime, or our automated daemon will refund your balance when the 15-minute timer expires.</p>
+          <div class="glass-card rounded-2xl p-6 space-y-2">
+            <h4 class="font-bold text-white text-base flex items-center gap-2">
+              <i class="ph-bold ph-question text-blue-400"></i> What if the SMS code doesn't arrive?
+            </h4>
+            <p class="text-sm text-slate-400 leading-relaxed">You only pay for received messages. Click 'Cancel & Instant Refund' anytime or wait for the 15-minute auto-refund timer.</p>
           </div>
-          <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-5 space-y-2">
-            <h4 class="font-bold text-white text-base">Are these numbers real physical SIMs or VoIP?</h4>
-            <p class="text-sm text-slate-400">We aggregate both real GSM mobile carrier lines and high-reputation virtual numbers to ensure maximum bypass rates.</p>
-          </div>
-          <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-5 space-y-2">
-            <h4 class="font-bold text-white text-base">How fast does the OTP code arrive?</h4>
-            <p class="text-sm text-slate-400">Codes typically appear on your screen within 2 to 10 seconds after the service sends it.</p>
+          <div class="glass-card rounded-2xl p-6 space-y-2">
+            <h4 class="font-bold text-white text-base flex items-center gap-2">
+              <i class="ph-bold ph-question text-blue-400"></i> Are numbers shared with other users?
+            </h4>
+            <p class="text-sm text-slate-400 leading-relaxed">No. Every number is leased exclusively to your account for that activation session.</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- FOOTER -->
-    <footer class="border-t border-slate-900 py-12 text-center text-xs text-slate-500 space-y-4">
-      <p>© 2026 SMSHub Platform. Built for high-speed SMS verification.</p>
-      <div class="flex items-center justify-center gap-6">
-        <a href="#services" class="hover:text-slate-300">Services</a>
-        <a href="#how-it-works" class="hover:text-slate-300">How it works</a>
-        <a href="#faq" class="hover:text-slate-300">FAQ</a>
+    <footer class="border-t border-white/[0.07] py-12 bg-[#02050D] text-center text-xs text-slate-500 space-y-4">
+      <div class="flex items-center justify-center gap-2 text-white font-bold text-base">
+        <i class="ph-bold ph-shield-checkered text-blue-500 text-xl"></i>
+        <span>NexusSMS Cloud</span>
       </div>
+      <p>© 2026 NexusSMS Verification Platform. All rights reserved.</p>
     </footer>
 
   </div>
-
-  <!-- ================= APP / USER DASHBOARD VIEW (Shown when logged in) ================= -->
-  <div id="appDashboardView" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+  <!-- USER CONSOLE / DASHBOARD VIEW -->
+  <div id="appDashboardView" class="hidden relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
     
-    <!-- User Banner -->
-    <div class="bg-gradient-to-r from-emerald-950/40 via-slate-900 to-slate-900 border border-emerald-500/20 rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-      <div>
-        <h2 class="text-2xl font-black text-white flex items-center gap-2">
-          <span>SMS Verification Console</span>
-          <span class="text-xs bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded-full font-mono">Real-Time</span>
-        </h2>
-        <p class="text-sm text-slate-400 mt-1">Select a service to rent a number. SMS codes appear below with 100% auto-refund protection.</p>
+    <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border-l-4 border-l-blue-500">
+      <div class="space-y-1">
+        <div class="flex items-center gap-2.5">
+          <h2 class="text-2xl font-extrabold text-white">Live Verification Console</h2>
+          <span class="text-[11px] bg-blue-500/15 text-blue-400 border border-blue-500/30 px-2.5 py-0.5 rounded-full font-mono font-bold">ONLINE</span>
+        </div>
+        <p class="text-sm text-slate-400">Select target country and service below to provision an instant number.</p>
       </div>
-      <button onclick="openDepositModal()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm px-5 py-2.5 rounded-xl flex items-center gap-2 transition shadow-lg shadow-emerald-500/20 whitespace-nowrap">
-        <i class="ph-bold ph-plus-circle text-lg"></i> Top-up Balance
-      </button>
+
+      <div class="flex flex-wrap items-center gap-3 w-full md:w-auto">
+        <select id="countrySelector" class="bg-[#050A18] border border-white/10 text-slate-200 text-xs font-semibold rounded-xl px-4 py-3 focus:outline-none focus:border-blue-500">
+          <option value="usa">🇺🇸 United States (+1)</option>
+          <option value="uk">🇬🇧 United Kingdom (+44)</option>
+          <option value="canada">🇨🇦 Canada (+1)</option>
+          <option value="nigeria">🇳🇬 Nigeria (+234)</option>
+          <option value="germany">🇩🇪 Germany (+49)</option>
+        </select>
+
+        <button onclick="openDepositModal()" class="btn-glow text-white font-bold text-xs px-5 py-3 rounded-xl flex items-center gap-2 whitespace-nowrap">
+          <i class="ph-bold ph-wallet text-base"></i> Add Funds
+        </button>
+      </div>
     </div>
 
-    <!-- App Main Grid -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-      
-      <!-- Left: Service Selector -->
+      <!-- Left: Service Catalog -->
       <div class="lg:col-span-7 space-y-4">
         <div class="flex items-center justify-between">
-          <h3 class="font-bold text-lg text-slate-200 flex items-center gap-2">
-            <i class="ph ph-shopping-cart text-emerald-400"></i> Available Services
+          <h3 class="font-bold text-lg text-white flex items-center gap-2">
+            <i class="ph-bold ph-squares-four text-blue-400"></i> Select Service
           </h3>
-          <span class="text-xs text-slate-400 font-mono">USA (+1) Primary Route</span>
+          <span class="text-xs text-slate-400 font-mono">Instant Provisioning</span>
         </div>
-
-        <div id="appServicesGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-          <!-- Populated by JS -->
-        </div>
+        <div id="appServicesGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3.5"></div>
       </div>
 
-      <!-- Right: Active Numbers & Live Poller -->
+      <!-- Right: Active Numbers & Live OTPs -->
       <div class="lg:col-span-5 space-y-4">
         <div class="flex items-center justify-between">
-          <h3 class="font-bold text-lg text-slate-200 flex items-center gap-2">
-            <i class="ph ph-broadcast text-cyan-400 animate-pulse"></i> Active Activations
+          <h3 class="font-bold text-lg text-white flex items-center gap-2">
+            <i class="ph-bold ph-broadcast text-blue-400 animate-pulse"></i> Active Numbers & OTPs
           </h3>
-          <button onclick="loadUserOrders()" class="text-xs text-slate-400 hover:text-emerald-400 transition flex items-center gap-1 font-mono">
-            <i class="ph ph-arrows-clockwise"></i> Refresh
+          <button onclick="loadUserOrders()" class="text-xs text-slate-400 hover:text-blue-400 transition flex items-center gap-1 font-mono">
+            <i class="ph-bold ph-arrows-clockwise"></i> Sync
           </button>
         </div>
-
-        <div id="activeOrdersList" class="space-y-3">
-          <!-- Orders inserted here -->
-        </div>
+        <div id="activeOrdersList" class="space-y-3.5"></div>
       </div>
-
     </div>
 
   </div>
 
-  <!-- ================= AUTH MODAL ================= -->
+  <!-- AUTH MODAL -->
   <div id="authModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative space-y-6">
-      
+    <div class="glass-card rounded-3xl max-w-md w-full p-6 sm:p-8 relative space-y-6">
       <button onclick="closeAuthModal()" class="absolute top-5 right-5 text-slate-400 hover:text-white p-1">
         <i class="ph-bold ph-x text-xl"></i>
       </button>
 
-      <div class="flex border-b border-slate-800 pb-2 gap-4">
-        <button id="modalTabLogin" class="flex-1 py-2 font-bold text-emerald-400 border-b-2 border-emerald-400 transition" onclick="switchAuthTab('login')">Sign In</button>
+      <div class="flex border-b border-white/10 pb-2 gap-4">
+        <button id="modalTabLogin" class="flex-1 py-2 font-bold text-blue-400 border-b-2 border-blue-500 transition" onclick="switchAuthTab('login')">Sign In</button>
         <button id="modalTabRegister" class="flex-1 py-2 font-bold text-slate-400 border-b-2 border-transparent hover:text-slate-200 transition" onclick="switchAuthTab('register')">Create Account</button>
       </div>
 
-      <div id="authAlert" class="hidden p-3 rounded-xl text-xs bg-rose-500/10 border border-rose-500/30 text-rose-400 font-medium"></div>
+      <div id="authAlert" class="hidden p-3.5 rounded-xl text-xs bg-rose-500/10 border border-rose-500/30 text-rose-400 font-medium"></div>
 
       <form id="authForm" class="space-y-4">
         <div>
-          <label class="block text-xs uppercase tracking-wider font-semibold text-slate-400 mb-1">Email</label>
-          <input type="email" id="authEmail" required placeholder="you@domain.com" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-emerald-500 text-sm">
+          <label class="block text-xs uppercase tracking-wider font-semibold text-slate-400 mb-1.5">Email Address</label>
+          <input type="email" id="authEmail" required placeholder="name@company.com" class="w-full bg-[#050A18] border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-600 focus:outline-none focus:border-blue-500 text-sm">
         </div>
         <div>
-          <label class="block text-xs uppercase tracking-wider font-semibold text-slate-400 mb-1">Password</label>
-          <input type="password" id="authPassword" required placeholder="••••••••" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-emerald-500 text-sm">
+          <label class="block text-xs uppercase tracking-wider font-semibold text-slate-400 mb-1.5">Password</label>
+          <input type="password" id="authPassword" required placeholder="••••••••" class="w-full bg-[#050A18] border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-600 focus:outline-none focus:border-blue-500 text-sm">
         </div>
-        <button type="submit" id="authSubmitBtn" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold py-3 rounded-xl transition shadow-lg shadow-emerald-500/20 active:scale-95">
-          Sign In
+        <button type="submit" id="authSubmitBtn" class="w-full btn-glow text-white font-bold py-3.5 rounded-xl text-sm">
+          Sign In to Console
         </button>
       </form>
     </div>
   </div>
 
-  <!-- ================= DEPOSIT MODAL ================= -->
+  <!-- DEPOSIT MODAL -->
   <div id="depositModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+    <div class="glass-card rounded-3xl max-w-sm w-full p-6 space-y-5">
       <div class="flex items-center justify-between">
-        <h3 class="font-bold text-lg text-white">Top-up Wallet</h3>
+        <h3 class="font-bold text-lg text-white flex items-center gap-2">
+          <i class="ph-bold ph-wallet text-blue-400"></i> Instant Wallet Top-Up
+        </h3>
         <button onclick="closeDepositModal()" class="text-slate-400 hover:text-white"><i class="ph-bold ph-x text-lg"></i></button>
       </div>
-      <p class="text-xs text-slate-400">Select an amount to fund your balance:</p>
+      <p class="text-xs text-slate-400">Select an amount to credit your account balance immediately:</p>
       <div class="grid grid-cols-3 gap-2.5">
-        <button onclick="depositFunds(2.00)" class="bg-slate-800 hover:bg-emerald-500 hover:text-slate-950 font-bold py-3 rounded-xl border border-slate-700 text-sm transition">+$2.00</button>
-        <button onclick="depositFunds(5.00)" class="bg-slate-800 hover:bg-emerald-500 hover:text-slate-950 font-bold py-3 rounded-xl border border-slate-700 text-sm transition">+$5.00</button>
-        <button onclick="depositFunds(10.00)" class="bg-slate-800 hover:bg-emerald-500 hover:text-slate-950 font-bold py-3 rounded-xl border border-slate-700 text-sm transition">+$10.00</button>
+        <button onclick="depositFunds(2.00)" class="bg-[#050A18] hover:bg-blue-600 text-white font-bold py-3.5 rounded-xl border border-white/10 text-sm transition font-mono">+$2.00</button>
+        <button onclick="depositFunds(5.00)" class="bg-[#050A18] hover:bg-blue-600 text-white font-bold py-3.5 rounded-xl border border-white/10 text-sm transition font-mono">+$5.00</button>
+        <button onclick="depositFunds(10.00)" class="bg-[#050A18] hover:bg-blue-600 text-white font-bold py-3.5 rounded-xl border border-white/10 text-sm transition font-mono">+$10.00</button>
       </div>
     </div>
   </div>
