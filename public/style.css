@@ -2,11 +2,11 @@
 
 :root {
   --bg-dark: #030611;
-  --bg-card: rgba(46, 113, 234, 0.88);
-  --bg-card-hover: rgba(62, 127, 246, 0.96);
-  --border-card: rgba(255, 255, 255, 0.24);
-  --border-card-hover: rgba(255, 255, 255, 0.5);
-  --accent-blue: #2E71EA;
+  --bg-card: rgba(129, 153, 234, 0.85);
+  --bg-card-hover: rgba(148, 171, 240, 0.95);
+  --border-card: rgba(255, 255, 255, 0.35);
+  --border-card-hover: rgba(255, 255, 255, 0.7);
+  --accent-blue: #8199EA;
 }
 
 * { font-family: "Nunito", sans-serif; box-sizing: border-box; }
@@ -29,27 +29,27 @@ body {
 }
 
 .portal-card {
-  background: rgba(46, 113, 234, 0.88);
+  background: rgba(129, 153, 234, 0.85);
   border: 1px solid var(--border-card);
   border-radius: 16px;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   transition: all 0.2s ease;
-  box-shadow: 0 8px 25px -4px rgba(46, 113, 234, 0.4);
+  box-shadow: 0 8px 24px -4px rgba(129, 153, 234, 0.35);
 }
 .portal-card:hover {
-  background: rgba(62, 127, 246, 0.96);
+  background: rgba(148, 171, 240, 0.95);
   border-color: var(--border-card-hover);
   transform: translateY(-2px);
-  box-shadow: 0 12px 32px -4px rgba(46, 113, 234, 0.55);
+  box-shadow: 0 12px 30px -4px rgba(129, 153, 234, 0.5);
 }
 
 .portal-glass {
-  background: rgba(46, 113, 234, 0.92);
+  background: rgba(129, 153, 234, 0.9);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  box-shadow: 0 8px 30px rgba(46, 113, 234, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 8px 30px rgba(129, 153, 234, 0.4);
 }
 
 .btn-blue-pill {
