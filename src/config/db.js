@@ -1,5 +1,6 @@
 import { DatabaseSync } from 'node:sqlite';
 import path from 'path';
+import os from 'os';
 import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -10,10 +11,14 @@ let dbWrapper = null;
 export async function getDb() {
   if (dbWrapper) return dbWrapper;
 
-  const dbPath = path.join(__dirname, '../../database.sqlite');
+  // In Vercel serverless, root directory is read-only. Store in /tmp instead.
+  const isVercel = process.env.VERCEL === '1';
+  const dbPath = isVercel 
+    ? path.join(os.tmpdir(), 'database.sqlite') 
+    : path.join(__dirname, '../../database.sqlite');
+
   const db = new DatabaseSync(dbPath);
 
-  // Wrapper providing clean async methods (get, all, run, exec)
   dbWrapper = {
     exec: async (sql) => db.exec(sql),
     get: async (sql, params = []) => {
@@ -47,6 +52,7 @@ export async function getDb() {
     CREATE TABLE IF NOT EXISTS orders (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       user_id INTEGER NOT NULL,
+      provider_name TEXT DEFAULT 'mock',
       provider_order_id TEXT NOT NULL,
       service TEXT NOT NULL,
       country TEXT NOT NULL,
@@ -70,6 +76,12 @@ export async function getDb() {
     );
   `);
 
-  console.log('📦 Built-in Node SQLite Database connected & tables initialized');
+  try {
+    await dbWrapper.exec(`ALTER TABLE orders ADD COLUMN provider_name TEXT DEFAULT 'mock';`);
+  } catch (e) {
+    // Column already exists, ignore
+  }
+
+  console.log(`📦 SQLite Database connected (${isVercel ? 'Vercel /tmp' : 'Local Disk'})`);
   return dbWrapper;
 }
