@@ -1,14 +1,14 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900;1000&family=JetBrains+Mono:wght@500;700;800&display=swap');
 
 :root {
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-main: 'Nunito', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 }
 
 body {
-  font-family: var(--font-sans);
-  background-color: #030712;
-  color: #f8fafc;
+  font-family: var(--font-main);
+  background-color: #030611;
+  color: #f1f5f9;
   overflow-x: hidden;
 }
 
@@ -16,59 +16,53 @@ body {
   font-family: var(--font-mono);
 }
 
-.bg-grid-pattern {
-  background-size: 40px 40px;
-  background-image: 
-    linear-gradient(to right, rgba(59, 130, 246, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(59, 130, 246, 0.07) 1px, transparent 1px);
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 60%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 60%, transparent 100%);
+/* Glass Pill Navbar */
+.nav-pill {
+  background: rgba(11, 16, 29, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
 }
 
-.glass-card {
-  background: linear-gradient(180deg, rgba(15, 23, 42, 0.75) 0%, rgba(9, 14, 28, 0.9) 100%);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+/* Reference Card Styling */
+.portal-card {
+  background: #090e1c;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
 }
 
-.glass-card-hover {
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+/* Electric Blue Pill Button */
+.btn-blue-pill {
+  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+  box-shadow: 0 4px 20px rgba(37, 99, 235, 0.45);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.glass-card-hover:hover {
-  border-color: rgba(59, 130, 246, 0.45);
-  transform: translateY(-3px);
-  box-shadow: 0 20px 40px -15px rgba(37, 99, 235, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-}
-
-.btn-glow {
-  background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
-  box-shadow: 0 0 25px rgba(37, 99, 235, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-  transition: all 0.2s ease;
-}
-
-.btn-glow:hover {
-  background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
-  box-shadow: 0 0 35px rgba(59, 130, 246, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+.btn-blue-pill:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+  box-shadow: 0 6px 25px rgba(59, 130, 246, 0.6);
   transform: translateY(-1px);
 }
 
-@keyframes pulseBlueGlow {
-  0%, 100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.35); }
-  50% { box-shadow: 0 0 35px rgba(59, 130, 246, 0.75); }
+/* Telegram FAB Glow */
+.telegram-fab {
+  background: #0088cc;
+  box-shadow: 0 8px 30px rgba(0, 136, 204, 0.5);
+  transition: all 0.2s ease;
+}
+
+.telegram-fab:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 35px rgba(0, 136, 204, 0.7);
+}
+
+/* OTP Glow */
+@keyframes bluePulse {
+  0%, 100% { box-shadow: 0 0 15px rgba(37, 99, 235, 0.3); }
+  50% { box-shadow: 0 0 30px rgba(37, 99, 235, 0.7); }
 }
 
 .otp-received {
-  animation: pulseBlueGlow 2.5s infinite;
-}
-
-@keyframes floatSlow {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-8px); }
-}
-
-.animate-float {
-  animation: floatSlow 5s ease-in-out infinite;
+  animation: bluePulse 2s infinite;
 }
