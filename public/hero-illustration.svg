@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 520" fill="none">
+  <defs>
+    <!-- Glass Phone Gradients -->
+    <linearGradient id="phoneBody" x1="280" y1="40" x2="580" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.03" />
+    </linearGradient>
+    <linearGradient id="phoneBorder" x1="280" y1="40" x2="580" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.4" />
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#2563eb" stop-opacity="0.1" />
+    </linearGradient>
+
+    <!-- Wire Glow Gradients -->
+    <linearGradient id="wireGradLeft" x1="160" y1="200" x2="340" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.2" />
+      <stop offset="70%" stop-color="#60a5fa" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#ffffff" />
+    </linearGradient>
+    <linearGradient id="wireGradRight" x1="520" y1="240" x2="680" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="40%" stop-color="#60a5fa" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.2" />
+    </linearGradient>
+
+    <!-- Soft Ambient Glow -->
+    <radialGradient id="centerGlow" cx="50%" cy="45%" r="45%">
+      <stop offset="0%" stop-color="#2563eb" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#030611" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Card Filter -->
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000000" flood-opacity="0.4" />
+    </filter>
+  </defs>
+
+  <!-- Ambient Backdrop Glow -->
+  <circle cx="430" cy="240" r="260" fill="url(#centerGlow)" />
+
+  <!-- LEFT CONNECTING WIRES (Radiating from Apps to Phone) -->
+  <path d="M180 130 C240 130, 270 210, 320 220" stroke="url(#wireGradLeft)" stroke-width="2.5" fill="none" stroke-linecap="round" />
+  <path d="M140 220 C220 220, 260 230, 320 235" stroke="url(#wireGradLeft)" stroke-width="2.5" fill="none" stroke-linecap="round" />
+  <path d="M140 310 C220 310, 260 250, 320 245" stroke="url(#wireGradLeft)" stroke-width="2.5" fill="none" stroke-linecap="round" />
+  <path d="M180 400 C240 400, 270 270, 320 255" stroke="url(#wireGradLeft)" stroke-width="2.5" fill="none" stroke-linecap="round" />
+
+  <!-- FLOATING SMS PILLS ON WIRES (LEFT) -->
+  <g filter="url(#softShadow)">
+    <rect x="235" y="155" width="46" height="20" rx="10" fill="#090e1c" stroke="#38bdf8" stroke-width="1.2" />
+    <text x="258" y="169" fill="#38bdf8" font-size="9" font-family="sans-serif" font-weight="800" text-anchor="middle">SMS =</text>
+
+    <rect x="210" y="275" width="46" height="20" rx="10" fill="#090e1c" stroke="#60a5fa" stroke-width="1.2" />
+    <text x="233" y="289" fill="#60a5fa" font-size="9" font-family="sans-serif" font-weight="800" text-anchor="middle">SMS =</text>
+  </g>
+
+  <!-- LEFT APP ICONS (Glass Rounded Tiles) -->
+  <!-- WhatsApp -->
+  <g filter="url(#softShadow)" transform="translate(140, 95)">
+    <rect width="66" height="66" rx="18" fill="#25D366" />
+    <path d="M33 18C24.7 18 18 24.7 18 33c0 2.9.8 5.6 2.3 8L18 48l7.2-2.3c2.3 1.3 4.9 2 7.8 2 8.3 0 15-6.7 15-15s-6.7-15-15-15zm7.3 21.2c-.3.9-1.8 1.6-2.5 1.7-.7.1-1.5.2-4.9-1.2-4.2-1.7-6.9-6-7.1-6.2-.2-.3-1.6-2.2-1.6-4.2s1-2.9 1.4-3.4c.4-.4.8-.5 1.1-.5.3 0 .5 0 .8.1.3.1.7.9 1.1 1.7.3.9.6 1.4.2 2.1-.2.4-.4.6-.7.9-.3.3-.6.6-.3 1.2.4.6 1.6 2.6 3.4 4.2 2.4 2.1 4.3 2.8 5 3.1.6.3 1 .3 1.4-.2.4-.5 1.7-2 2.2-2.7.5-.7 1-.6 1.7-.3.7.3 4.4 2.1 5.2 2.5.7.4 1.2.6 1.4.9.2.4.2 2.1-.1 3z" fill="#ffffff" />
+  </g>
+
+  <!-- Google -->
+  <g filter="url(#softShadow)" transform="translate(95, 185)">
+    <rect width="66" height="66" rx="18" fill="#ffffff" />
+    <path d="M48 33.3c0-.9-.1-1.8-.2-2.6H33v5.2h8.5c-.4 2-1.5 3.7-3.2 4.9v4h5.2c3-2.8 4.7-6.9 4.7-11.5z" fill="#4285F4" />
+    <path d="M33 48.5c4.3 0 7.9-1.4 10.5-3.8l-5.2-4c-1.4 1-3.3 1.6-5.3 1.6-4.1 0-7.6-2.8-8.8-6.5h-5.4v4.1c2.7 5.3 8.2 8.6 14.2 8.6z" fill="#34A853" />
+    <path d="M24.2 35.8c-.3-1-.5-2.1-.5-3.2s.2-2.2.5-3.2v-4.1h-5.4C17.7 27.5 17 30.2 17 33s.7 5.5 1.8 7.7l5.4-4.9z" fill="#FBBC05" />
+    <path d="M33 22.3c2.3 0 4.4.8 6.1 2.4l4.5-4.5C40.9 17.6 37.2 16 33 16c-6 0-11.5 3.3-14.2 8.6l5.4 4.1c1.2-3.7 4.7-6.4 8.8-6.4z" fill="#EA4335" />
+  </g>
+
+  <!-- Telegram -->
+  <g filter="url(#softShadow)" transform="translate(95, 275)">
+    <rect width="66" height="66" rx="18" fill="#229ED9" />
+    <path d="M48 22L19 33.2c-2 .8-2 1.9-.3 2.4l7.4 2.3 17.2-10.8c.8-.5 1.5-.2.9.3L30.3 40l-.5 7.8c.8 0 1.1-.3 1.5-.7l3.7-3.6 7.7 5.7c1.4.8 2.4.4 2.8-1.3l5-23.7c.5-2.1-.8-3-2.5-2.2z" fill="#ffffff" />
+  </g>
+
+  <!-- OpenAI / ChatGPT -->
+  <g filter="url(#softShadow)" transform="translate(140, 365)">
+    <rect width="66" height="66" rx="18" fill="#10A37F" />
+    <circle cx="33" cy="33" r="14" fill="#ffffff" fill-opacity="0.9" />
+    <circle cx="33" cy="33" r="7" fill="#10A37F" />
+  </g>
+
+
+  <!-- CENTER: FROSTED GLASS SMARTPHONE -->
+  <g filter="url(#softShadow)">
+    <!-- Phone Outer Body -->
+    <rect x="310" y="30" width="240" height="460" rx="38" fill="url(#phoneBody)" stroke="url(#phoneBorder)" stroke-width="2" />
+    <!-- Inner Screen Glow -->
+    <rect x="318" y="38" width="224" height="444" rx="30" fill="#090e1c" fill-opacity="0.85" />
+    
+    <!-- Phone Top Speaker Notch -->
+    <rect x="390" y="48" width="80" height="6" rx="3" fill="#ffffff" fill-opacity="0.3" />
+
+    <!-- Phone Screen UI Content -->
+    <text x="430" y="115" fill="#38bdf8" font-size="14" font-family="sans-serif" font-weight="900" text-anchor="middle">Receive SMS Online</text>
+    <text x="430" y="135" fill="#ffffff" font-size="13" font-family="sans-serif" font-weight="800" text-anchor="middle">Fast, Private &amp; Reliable</text>
+
+    <!-- Simulated Mockup Content Lines -->
+    <rect x="340" y="165" width="180" height="6" rx="3" fill="#ffffff" fill-opacity="0.2" />
+    <rect x="340" y="180" width="150" height="6" rx="3" fill="#ffffff" fill-opacity="0.12" />
+    <rect x="340" y="195" width="165" height="6" rx="3" fill="#ffffff" fill-opacity="0.12" />
+    <rect x="340" y="210" width="120" height="6" rx="3" fill="#ffffff" fill-opacity="0.08" />
+
+    <!-- Internal Interactive CTA Button on Phone -->
+    <rect x="345" y="240" width="170" height="36" rx="18" fill="url(#phoneBorder)" />
+    <rect x="346" y="241" width="168" height="34" rx="17" fill="#2563eb" />
+    <text x="430" y="263" fill="#ffffff" font-size="11" font-family="sans-serif" font-weight="800" text-anchor="middle">Get Your Number ↗</text>
+  </g>
+
+
+  <!-- RIGHT CONNECTING WIRES (From Phone to API Cards) -->
+  <path d="M540 230 C590 230, 620 180, 670 170" stroke="url(#wireGradRight)" stroke-width="2.5" fill="none" stroke-linecap="round" />
+  <path d="M540 240 C590 240, 620 220, 670 230" stroke="url(#wireGradRight)" stroke-width="2.5" fill="none" stroke-linecap="round" />
+  <path d="M540 250 C590 250, 620 300, 670 310" stroke="url(#wireGradRight)" stroke-width="2.5" fill="none" stroke-linecap="round" />
+
+  <!-- RIGHT: FLOATING API TERMINAL CARDS -->
+  <!-- Upper Micro API Terminal Card -->
+  <g filter="url(#softShadow)" transform="translate(660, 110)">
+    <rect width="130" height="85" rx="14" fill="#090e1c" stroke="#ffffff" stroke-opacity="0.25" stroke-width="1.2" />
+    <circle cx="16" cy="16" r="3" fill="#ef4444" opacity="0.8"/>
+    <circle cx="26" cy="16" r="3" fill="#f59e0b" opacity="0.8"/>
+    <circle cx="36" cy="16" r="3" fill="#10b981" opacity="0.8"/>
+    <rect x="14" y="32" width="75" height="4" rx="2" fill="#38bdf8" opacity="0.8"/>
+    <rect x="14" y="44" width="95" height="4" rx="2" fill="#ffffff" opacity="0.25"/>
+    <rect x="14" y="56" width="60" height="4" rx="2" fill="#ffffff" opacity="0.25"/>
+    <rect x="14" y="68" width="80" height="4" rx="2" fill="#38bdf8" opacity="0.4"/>
+  </g>
+
+  <!-- Main API Gateway Card -->
+  <g filter="url(#softShadow)" transform="translate(660, 220)">
+    <rect width="145" height="135" rx="16" fill="#090e1c" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.4" />
+    <circle cx="18" cy="18" r="3.5" fill="#38bdf8" />
+    <circle cx="30" cy="18" r="3.5" fill="#60a5fa" />
+    <circle cx="42" cy="18" r="3.5" fill="#ffffff" opacity="0.6" />
+    
+    <!-- Code Lines -->
+    <rect x="16" y="38" width="55" height="5" rx="2.5" fill="#60a5fa" opacity="0.7" />
+    <rect x="16" y="50" width="75" height="5" rx="2.5" fill="#ffffff" opacity="0.3" />
+    <rect x="16" y="62" width="60" height="5" rx="2.5" fill="#ffffff" opacity="0.3" />
+    
+    <!-- Bold "API" Stamp -->
+    <text x="100" y="88" fill="#38bdf8" font-size="34" font-family="sans-serif" font-weight="900" text-anchor="middle">API</text>
+    <rect x="16" y="102" width="112" height="4" rx="2" fill="#38bdf8" opacity="0.4"/>
+    <rect x="16" y="114" width="90" height="4" rx="2" fill="#60a5fa" opacity="0.5"/>
+  </g>
+
+  <!-- Top Right Mini Badge -->
+  <g filter="url(#softShadow)" transform="translate(730, 40)">
+    <rect width="65" height="45" rx="12" fill="#2563eb" fill-opacity="0.3" stroke="#38bdf8" stroke-width="1.2" />
+    <text x="32" y="22" fill="#ffffff" font-size="10" font-family="sans-serif" font-weight="900" text-anchor="middle">SMS</text>
+    <text x="32" y="34" fill="#38bdf8" font-size="9" font-family="sans-serif" font-weight="900" text-anchor="middle">API</text>
+  </g>
+</svg>
