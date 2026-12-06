@@ -1,68 +1,91 @@
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900;1000&family=JetBrains+Mono:wght@500;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap');
 
 :root {
-  --font-main: 'Nunito', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --bg-dark: #030611;
+  --bg-card: #090e1c;
+  --bg-card-hover: #0f162a;
+  --border-card: rgba(37, 99, 235, 0.15);
+  --border-card-hover: rgba(59, 130, 246, 0.4);
 }
 
-body {
-  font-family: var(--font-main);
-  background-color: #030611;
-  color: #f1f5f9;
-  overflow-x: hidden;
+* { font-family: 'Nunito', sans-serif; box-sizing: border-box; }
+body { background: var(--bg-dark); color: #f1f5f9; font-size: 14px; overflow-x: hidden; }
+.mono { font-family: 'JetBrains Mono', monospace; }
+
+.portal-bg-grid {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(37, 99, 235, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 99, 235, 0.04) 1px, transparent 1px);
 }
 
-.font-mono {
-  font-family: var(--font-mono);
-}
-
-/* Glass Pill Navbar */
-.nav-pill {
-  background: rgba(11, 16, 29, 0.85);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-}
-
-/* Reference Card Styling */
 .portal-card {
-  background: #090e1c;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
-}
-
-/* Electric Blue Pill Button */
-.btn-blue-pill {
-  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
-  box-shadow: 0 4px 20px rgba(37, 99, 235, 0.45);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.btn-blue-pill:hover {
-  background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
-  box-shadow: 0 6px 25px rgba(59, 130, 246, 0.6);
-  transform: translateY(-1px);
-}
-
-/* Telegram FAB Glow */
-.telegram-fab {
-  background: #0088cc;
-  box-shadow: 0 8px 30px rgba(0, 136, 204, 0.5);
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 16px;
   transition: all 0.2s ease;
 }
-
-.telegram-fab:hover {
-  transform: scale(1.05);
-  box-shadow: 0 10px 35px rgba(0, 136, 204, 0.7);
+.portal-card:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-card-hover);
+  transform: translateY(-2px);
 }
 
-/* OTP Glow */
-@keyframes bluePulse {
-  0%, 100% { box-shadow: 0 0 15px rgba(37, 99, 235, 0.3); }
-  50% { box-shadow: 0 0 30px rgba(37, 99, 235, 0.7); }
+.portal-glass {
+  background: rgba(9, 14, 28, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.otp-received {
-  animation: bluePulse 2s infinite;
+.btn-blue-pill {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: white;
+  font-weight: 800;
+  border-radius: 9999px;
+  padding: 0.55rem 1.3rem;
+  font-size: 0.82rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: all 0.2s;
+}
+.btn-blue-pill:hover { transform: scale(1.02); box-shadow: 0 4px 20px rgba(37,99,235,0.4); }
+
+.btn-outline-pill {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #e2e8f0;
+  font-weight: 700;
+  border-radius: 9999px;
+  padding: 0.55rem 1.2rem;
+  font-size: 0.82rem;
+}
+
+.badge-pill {
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 0.2rem 0.65rem;
+  border-radius: 9999px;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.telegram-fab {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 999;
+  background: #229ED9;
+  color: white;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  box-shadow: 0 8px 25px rgba(34, 158, 217, 0.45);
 }
