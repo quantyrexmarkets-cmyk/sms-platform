@@ -1,54 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
   <defs>
-    <!-- Outer Ring Gradient -->
-    <linearGradient id="ringGrad" x1="40" y1="40" x2="472" y2="472" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#c084fc" />
-      <stop offset="35%" stop-color="#a855f7" />
-      <stop offset="70%" stop-color="#ec4899" />
-      <stop offset="100%" stop-color="#7c3aed" />
+    <!-- Light Blue Gradient for K and Trails -->
+    <linearGradient id="lightBlueGrad" x1="260" y1="160" x2="450" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7dd3fc" />
+      <stop offset="45%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#0284c7" />
     </linearGradient>
 
-    <!-- Background Radial Gradient -->
-    <radialGradient id="bgGrad" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#1e0a38" />
-      <stop offset="75%" stop-color="#0a0314" />
-      <stop offset="100%" stop-color="#05010a" />
-    </radialGradient>
-
-    <!-- Letter A Metallic Platinum Gradient -->
-    <linearGradient id="letterAGrad" x1="100" y1="160" x2="280" y2="390" gradientUnits="userSpaceOnUse">
+    <!-- Crisp Platinum White Gradient for A -->
+    <linearGradient id="pureWhiteGrad" x1="90" y1="150" x2="280" y2="400" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#ffffff" />
-      <stop offset="45%" stop-color="#f8fafc" />
-      <stop offset="85%" stop-color="#e2e8f0" />
-      <stop offset="100%" stop-color="#94a3b8" />
+      <stop offset="50%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#cbd5e1" />
     </linearGradient>
 
-    <!-- Letter K Radiant Violet Gradient -->
-    <linearGradient id="letterKGrad" x1="260" y1="180" x2="440" y2="380" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#e879f9" />
-      <stop offset="40%" stop-color="#c084fc" />
-      <stop offset="80%" stop-color="#9333ea" />
-      <stop offset="100%" stop-color="#6b21a8" />
-    </linearGradient>
-
-    <!-- Orbit Swoosh Gradient -->
-    <linearGradient id="swooshGrad" x1="60" y1="380" x2="470" y2="200" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.9" />
-      <stop offset="45%" stop-color="#f472b6" />
-      <stop offset="85%" stop-color="#ffffff" />
+    <!-- Orbit Swoosh: Light Blue to Pure White -->
+    <linearGradient id="swooshGrad" x1="50" y1="360" x2="480" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.8" />
+      <stop offset="35%" stop-color="#38bdf8" />
+      <stop offset="80%" stop-color="#ffffff" />
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0.2" />
     </linearGradient>
 
     <!-- Airplane Gradient -->
-    <linearGradient id="planeGrad" x1="340" y1="110" x2="440" y2="180" gradientUnits="userSpaceOnUse">
+    <linearGradient id="planeGrad" x1="340" y1="90" x2="470" y2="180" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#ffffff" />
-      <stop offset="60%" stop-color="#f1f5f9" />
-      <stop offset="100%" stop-color="#cbd5e1" />
+      <stop offset="60%" stop-color="#f0f9ff" />
+      <stop offset="100%" stop-color="#bae6fd" />
     </linearGradient>
 
-    <!-- Glow Filter -->
-    <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="6" result="blur" />
+    <!-- Soft Cyan Glow Filter -->
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
       <feMerge>
         <feMergeNode in="blur" />
         <feMergeNode in="SourceGraphic" />
@@ -56,36 +39,33 @@
     </filter>
   </defs>
 
-  <!-- Outer Ring with Depth -->
-  <circle cx="256" cy="256" r="240" fill="url(#bgGrad)" stroke="url(#ringGrad)" stroke-width="16" />
-  <circle cx="256" cy="256" r="226" stroke="#e879f9" stroke-opacity="0.35" stroke-width="3" />
+  <!-- Ambient background glow behind the emblem (NO border) -->
+  <circle cx="260" cy="270" r="160" fill="#38bdf8" fill-opacity="0.08" filter="blur(35px)" />
 
-  <!-- Background Ambient Glow behind letters -->
-  <circle cx="240" cy="280" r="140" fill="#a855f7" fill-opacity="0.12" filter="blur(30px)" />
+  <!-- Bold Stylized "K" (Light Blue) -->
+  <path d="M260 175H312V265L392 175H458L354 285L466 395H396L312 305V395H260V175Z" 
+        fill="url(#lightBlueGrad)" />
 
-  <!-- Bold Stylized "K" (Placed behind A on the right) -->
-  <path d="M262 188H312V270L382 188H444L348 290L450 388H384L312 308V388H262V188Z" fill="url(#letterKGrad)" />
-  <path d="M262 188H312V270L382 188H444L348 290L450 388H384L312 308V388H262V188Z" stroke="#3b0764" stroke-width="2" stroke-opacity="0.5" />
-
-  <!-- Bold Stylized "A" (In Front, Slanted 3D Facet) -->
-  <path d="M82 388L186 160H248L322 388H264L246 328H158L138 388H82ZM174 278H230L202 188L174 278Z" fill="url(#letterAGrad)" filter="drop-shadow(0px 10px 16px rgba(0,0,0,0.6))" />
-  
-  <!-- "A" Inner Highlight Shading -->
-  <path d="M186 160L248 160L322 388H296L246 328H230L202 188L174 278H158L186 160Z" fill="#ffffff" fill-opacity="0.15" />
-
-  <!-- 3D Orbiting Swoosh Ring -->
-  <path d="M68 335C74 380 140 405 235 372C330 338 418 274 462 208C468 198 458 190 442 198C398 258 314 318 225 348C148 374 92 356 82 324C78 312 70 318 68 335Z" fill="url(#swooshGrad)" filter="url(#neonGlow)" />
+  <!-- Bold Stylized "A" (Crisp White, Layered in Front) -->
+  <path d="M72 395L182 145H248L328 395H268L250 332H154L132 395H72ZM170 280H234L202 178L170 280Z" 
+        fill="url(#pureWhiteGrad)" 
+        filter="drop-shadow(0px 8px 14px rgba(0,0,0,0.5))" />
 
   <!-- Speed Motion Trails behind plane -->
-  <path d="M280 188L348 152M295 204L360 168M312 218L372 182" stroke="#e879f9" stroke-width="3.5" stroke-linecap="round" opacity="0.85" filter="url(#neonGlow)" />
+  <path d="M275 168L345 132M290 186L358 150M308 202L370 166" 
+        stroke="#38bdf8" stroke-width="4" stroke-linecap="round" opacity="0.9" filter="url(#softGlow)" />
 
-  <!-- Origami Paper Plane (Launching upwards to top-right) -->
-  <g filter="url(#neonGlow)">
-    <!-- Main Plane Body -->
-    <path d="M346 150L452 110L402 216L378 174L346 150Z" fill="url(#planeGrad)" />
-    <!-- Wing Fold Shadow -->
-    <path d="M378 174L452 110L402 216L378 174Z" fill="#c084fc" fill-opacity="0.35" />
-    <!-- Center Crease -->
-    <path d="M346 150L452 110M378 174L452 110" stroke="#a855f7" stroke-width="1.8" />
+  <!-- 3D Orbiting Swoosh Ring -->
+  <path d="M52 340C60 385 130 412 230 376C330 340 422 272 470 200C476 190 466 182 448 190C402 254 314 316 220 348C140 376 80 358 68 325C64 314 54 320 52 340Z" 
+        fill="url(#swooshGrad)" 
+        filter="url(#softGlow)" />
+
+  <!-- Origami Paper Plane (Ascending Top-Right) -->
+  <g filter="url(#softGlow)">
+    <path d="M346 138L464 94L408 210L382 164L346 138Z" fill="url(#planeGrad)" />
+    <!-- Wing Fold Under-Shading -->
+    <path d="M382 164L464 94L408 210L382 164Z" fill="#38bdf8" fill-opacity="0.35" />
+    <!-- Crease Line -->
+    <path d="M346 138L464 94M382 164L464 94" stroke="#0284c7" stroke-width="1.6" />
   </g>
 </svg>
