@@ -1,24 +1,30 @@
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap");
 
 :root {
-  --bg-dark: #030611;
-  --bg-card: #090e1c;
-  --bg-card-hover: #0f162a;
-  --border-card: rgba(37, 99, 235, 0.15);
-  --border-card-hover: rgba(59, 130, 246, 0.4);
+  --bg-dark: #0f274a;
+  --bg-card: #153563;
+  --bg-card-hover: #1c437a;
+  --border-card: rgba(125, 211, 252, 0.22);
+  --border-card-hover: rgba(56, 189, 248, 0.5);
 }
 
-* { font-family: 'Nunito', sans-serif; box-sizing: border-box; }
-body { background: var(--bg-dark); color: #f1f5f9; font-size: 14px; overflow-x: hidden; }
-.mono { font-family: 'JetBrains Mono', monospace; }
+* { font-family: "Nunito", sans-serif; box-sizing: border-box; }
+body { 
+  background-color: var(--bg-dark); 
+  color: #ffffff; 
+  font-size: 14px; 
+  overflow-x: hidden; 
+}
+.mono { font-family: "JetBrains Mono", monospace; }
 
+/* Real vibrant blue with soft cloud-sky mist, NO black, NO grid lines */
 .portal-bg-grid {
-  background-color: #070e1e;
-  background-image: 
-    radial-gradient(ellipse 90% 60% at 50% 0%, rgba(56, 189, 248, 0.35) 0%, rgba(125, 211, 252, 0.18) 35%, rgba(7, 14, 30, 0) 75%),
-    radial-gradient(circle at 85% 10%, rgba(186, 230, 253, 0.15) 0%, transparent 45%),
-    radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.2) 0%, transparent 45%);
-  background-repeat: no-repeat;
+  background: 
+    radial-gradient(ellipse 90% 55% at 50% 0%, rgba(56, 189, 248, 0.45) 0%, rgba(14, 116, 144, 0.25) 45%, transparent 80%),
+    radial-gradient(circle at 80% 20%, rgba(125, 211, 252, 0.25) 0%, transparent 50%),
+    radial-gradient(circle at 20% 25%, rgba(56, 189, 248, 0.3) 0%, transparent 50%),
+    linear-gradient(180deg, #163a6e 0%, #0f2a52 40%, #0b1f3d 100%);
+  background-attachment: fixed;
 }
 
 .portal-card {
@@ -26,6 +32,7 @@ body { background: var(--bg-dark); color: #f1f5f9; font-size: 14px; overflow-x: 
   border: 1px solid var(--border-card);
   border-radius: 16px;
   transition: all 0.2s ease;
+  box-shadow: 0 8px 24px -6px rgba(2, 44, 94, 0.4);
 }
 .portal-card:hover {
   background: var(--bg-card-hover);
@@ -34,35 +41,39 @@ body { background: var(--bg-dark); color: #f1f5f9; font-size: 14px; overflow-x: 
 }
 
 .portal-glass {
-  background: rgba(9, 14, 28, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(18, 48, 88, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(125, 211, 252, 0.25);
 }
 
 .btn-blue-pill {
-  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  background: linear-gradient(135deg, #0284c7, #2563eb);
   color: white;
   font-weight: 800;
   border-radius: 9999px;
-  padding: 0.4rem 0.9rem;
-  font-size: 0.75rem;
+  padding: 0.45rem 1rem;
+  font-size: 0.78rem;
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
   white-space: nowrap;
   transition: all 0.2s;
+  box-shadow: 0 4px 15px rgba(2, 132, 199, 0.4);
 }
-.btn-blue-pill:hover { transform: scale(1.02); box-shadow: 0 4px 20px rgba(37,99,235,0.4); }
+.btn-blue-pill:hover { 
+  transform: scale(1.02); 
+  box-shadow: 0 6px 20px rgba(56, 189, 248, 0.6); 
+}
 
 .btn-outline-pill {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(125, 211, 252, 0.3);
+  color: #ffffff;
   font-weight: 700;
   border-radius: 9999px;
-  padding: 0.55rem 1.2rem;
-  font-size: 0.82rem;
+  padding: 0.45rem 1rem;
+  font-size: 0.78rem;
 }
 
 .badge-pill {
@@ -81,7 +92,7 @@ body { background: var(--bg-dark); color: #f1f5f9; font-size: 14px; overflow-x: 
   bottom: 20px;
   right: 20px;
   z-index: 999;
-  background: #229ED9;
+  background: #38bdf8;
   color: white;
   width: 50px;
   height: 50px;
@@ -90,5 +101,5 @@ body { background: var(--bg-dark); color: #f1f5f9; font-size: 14px; overflow-x: 
   align-items: center;
   justify-content: center;
   font-size: 24px;
-  box-shadow: 0 8px 25px rgba(34, 158, 217, 0.45);
+  box-shadow: 0 8px 25px rgba(56, 189, 248, 0.5);
 }
