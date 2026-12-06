@@ -12,12 +12,12 @@
 <body class="portal-bg-grid min-h-screen text-slate-100 selection:bg-blue-600 selection:text-white">
 
   <!-- FLOATING NAVBAR -->
-  <header class="fixed top-4 left-0 right-0 z-50 px-4 max-w-6xl mx-auto">
-    <nav class="portal-glass rounded-full px-5 py-3 flex items-center justify-between shadow-2xl">
+  <header class="fixed top-2.5 left-0 right-0 z-50 px-3 max-w-5xl mx-auto">
+    <nav class="portal-glass rounded-full px-3.5 py-1.5 flex items-center justify-between shadow-xl">
       
       <!-- AuthKel Vector Logo -->
       <a href="#" class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white shadow-lg shadow-blue-500/30">
+        <div class="w-7 h-7 rounded-lg bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white shadow-lg shadow-blue-500/30">
           <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
             <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1 6h2v6h-2V7zm1 10.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
           </svg>
@@ -43,9 +43,9 @@
 
       <!-- Auth Controls -->
       <div class="flex items-center gap-2.5">
-        <div id="nav-guest" class="flex items-center gap-2">
-          <button onclick="openAuthModal('login')" class="text-xs font-bold text-slate-300 hover:text-white px-2 py-1">Sign In</button>
-          <button onclick="openAuthModal('register')" class="btn-blue-pill">
+        <div id="nav-guest" class="flex items-center gap-1.5 whitespace-nowrap">
+          <button onclick="openAuthModal('login')" class="text-xs font-bold text-slate-300 hover:text-white px-2 py-1 whitespace-nowrap">Sign In</button>
+          <button onclick="openAuthModal('register')" class="btn-blue-pill whitespace-nowrap">
             <span>Get Started</span>
             <i class="ph-bold ph-arrow-right text-xs"></i>
           </button>
