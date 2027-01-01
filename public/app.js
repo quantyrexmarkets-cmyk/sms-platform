@@ -1,354 +1,547 @@
-// State
-let token = localStorage.getItem('sms_token') || null;
+// AuthKel Portal - Real-Time Platform & OTP Engine
+const API_BASE = '/api';
+let authToken = localStorage.getItem('auth_token') || null;
 let currentUser = null;
-let authMode = 'login';
-let pollingIntervals = {};
+let activePollingInterval = null;
+let currentCategory = 'all';
 
-// Services Catalog
-const services = [
-  { id: 'whatsapp', name: 'WhatsApp', cost: 0.50, icon: 'ph-whatsapp-logo text-emerald-400', desc: 'Instant OTP' },
-  { id: 'telegram', name: 'Telegram', cost: 0.40, icon: 'ph-telegram-logo text-sky-400', desc: 'High Stock' },
-  { id: 'openai', name: 'OpenAI / GPT', cost: 0.60, icon: 'ph-robot text-teal-400', desc: 'Non-VoIP' },
-  { id: 'google', name: 'Google / Gmail', cost: 0.30, icon: 'ph-google-logo text-rose-400', desc: 'Real SIM' },
-  { id: 'tiktok', name: 'TikTok', cost: 0.35, icon: 'ph-tiktok-logo text-fuchsia-400', desc: 'Fast Delivery' },
-  { id: 'facebook', name: 'Facebook', cost: 0.25, icon: 'ph-facebook-logo text-blue-400', desc: 'Global' }
+// Multi-Country Pricing & Rate Matrix
+const countryRates = {
+  'US': { name: 'United States', flag: '🇺🇸', code: '+1', mult: 1.0, carrier: 'T-Mobile / AT&T' },
+  'GB': { name: 'United Kingdom', flag: '🇬🇧', code: '+44', mult: 0.95, carrier: 'Vodafone / EE' },
+  'NG': { name: 'Nigeria', flag: '🇳🇬', code: '+234', mult: 0.55, carrier: 'MTN / Airtel' },
+  'KE': { name: 'Kenya', flag: '🇰🇪', code: '+254', mult: 0.60, carrier: 'Safaricom' },
+  'DE': { name: 'Germany', flag: '🇩🇪', code: '+49', mult: 1.10, carrier: 'Telekom / O2' },
+  'NL': { name: 'Netherlands', flag: '🇳🇱', code: '+31', mult: 1.05, carrier: 'KPN' },
+  'BR': { name: 'Brazil', flag: '🇧🇷', code: '+55', mult: 0.70, carrier: 'Vivo / Claro' },
+  'IN': { name: 'India', flag: '🇮🇳', code: '+91', mult: 0.50, carrier: 'Jio / Airtel' }
+};
+
+// Master Services Catalog
+const servicesData = [
+  { id: 'wa', name: 'WhatsApp', icon: 'ph-whatsapp-logo', category: 'messaging', basePrice: 0.85, rate: '99.4%', stock: 2450, popular: true },
+  { id: 'tg', name: 'Telegram', icon: 'ph-telegram-logo', category: 'messaging', basePrice: 0.65, rate: '99.1%', stock: 1820, popular: true },
+  { id: 'openai', name: 'OpenAI / ChatGPT', icon: 'ph-sparkle', category: 'ai', basePrice: 0.95, rate: '98.8%', stock: 940, popular: true },
+  { id: 'google', name: 'Google / Gmail', icon: 'ph-google-logo', category: 'social', basePrice: 0.70, rate: '99.6%', stock: 3100, popular: true },
+  { id: 'ig', name: 'Instagram', icon: 'ph-instagram-logo', category: 'social', basePrice: 0.55, rate: '98.2%', stock: 1200, popular: false },
+  { id: 'tiktok', name: 'TikTok', icon: 'ph-tiktok-logo', category: 'social', basePrice: 0.60, rate: '97.9%', stock: 890, popular: false },
+  { id: 'discord', name: 'Discord', icon: 'ph-discord-logo', category: 'social', basePrice: 0.50, rate: '98.5%', stock: 1450, popular: false },
+  { id: 'x', name: 'X / Twitter', icon: 'ph-x-logo', category: 'social', basePrice: 0.65, rate: '97.5%', stock: 780, popular: false },
+  { id: 'tinder', name: 'Tinder', icon: 'ph-heart', category: 'dating', basePrice: 1.10, rate: '96.8%', stock: 520, popular: false },
+  { id: 'msft', name: 'Microsoft', icon: 'ph-windows-logo', category: 'social', basePrice: 0.50, rate: '99.2%', stock: 2100, popular: false },
+  { id: 'claude', name: 'Claude / Anthropic', icon: 'ph-brain', category: 'ai', basePrice: 1.20, rate: '98.1%', stock: 430, popular: true },
+  { id: 'uber', name: 'Uber / Rides', icon: 'ph-car', category: 'messaging', basePrice: 0.75, rate: '97.2%', stock: 610, popular: false },
+  { id: 'bumble', name: 'Bumble', icon: 'ph-chat-circle-dots', category: 'dating', basePrice: 1.15, rate: '96.4%', stock: 380, popular: false },
+  { id: 'steam', name: 'Steam', icon: 'ph-game-controller', category: 'social', basePrice: 0.50, rate: '98.9%', stock: 1100, popular: false }
 ];
 
 document.addEventListener('DOMContentLoaded', () => {
-  renderLandingServices();
-  renderAppServices();
-
-  if (token) {
-    loadUserProfile();
-    loadUserOrders();
-  } else {
-    showLandingView();
-  }
+  renderServices();
+  setupLiveListeners();
+  checkAuth();
 });
 
-// View Controllers
-function showLandingView() {
-  document.getElementById('landingView').classList.remove('hidden');
-  document.getElementById('appDashboardView').classList.add('hidden');
-  renderLoggedOutNav();
-}
+// Render Dynamic Grid
+function renderServices() {
+  const grid = document.getElementById('services-grid') || document.querySelector('[data-services-grid]');
+  if (!grid) return;
 
-function showDashboardView() {
-  document.getElementById('landingView').classList.add('hidden');
-  document.getElementById('appDashboardView').classList.remove('hidden');
-  renderLoggedInNav();
-}
+  const countryKey = document.getElementById('country-select')?.value || 'US';
+  const cData = countryRates[countryKey] || countryRates['US'];
+  const searchTerm = (document.getElementById('service-search')?.value || '').toLowerCase().trim();
 
-function renderLoggedOutNav() {
-  document.getElementById('navUserState').innerHTML = `
-    <button onclick="openAuthModal('register')" class="btn-blue-pill text-white font-extrabold text-xs px-4 py-2 rounded-full flex items-center gap-1.5">
-      <span>Get Started</span>
-      <i class="ph-bold ph-arrow-right"></i>
-    </button>
-    <button onclick="openAuthModal('login')" class="p-1.5 text-slate-300 hover:text-white transition">
-      <i class="ph-bold ph-list text-xl"></i>
-    </button>
-  `;
-}
+  const filtered = servicesData.filter(s => {
+    const matchesCat = (currentCategory === 'all' || s.category === currentCategory || (currentCategory === 'ai' && s.category === 'ai'));
+    const matchesSearch = s.name.toLowerCase().includes(searchTerm) || s.category.toLowerCase().includes(searchTerm);
+    return matchesCat && matchesSearch;
+  });
 
-function renderLoggedInNav() {
-  if (!currentUser) return;
-  document.getElementById('dashBalance').innerText = `$${currentUser.balance.toFixed(2)}`;
-  document.getElementById('navUserState').innerHTML = `
-    <div class="flex items-center gap-2 bg-[#050814] border border-white/10 rounded-full px-3 py-1">
-      <span class="text-xs font-black text-blue-400 font-mono">$${currentUser.balance.toFixed(2)}</span>
-      <button onclick="openDepositModal()" class="text-blue-400 hover:text-blue-300">
-        <i class="ph-bold ph-plus-circle text-base"></i>
-      </button>
-    </div>
-    <button onclick="logout()" class="p-1 text-slate-400 hover:text-rose-400 transition" title="Logout">
-      <i class="ph-bold ph-sign-out text-lg"></i>
-    </button>
-  `;
-}
-
-// Render Service Cards
-function renderLandingServices() {
-  const grid = document.getElementById('landingServicesGrid');
-  grid.innerHTML = services.map(s => `
-    <div onclick="openAuthModal('register')" class="cursor-pointer portal-card hover:border-blue-500/40 rounded-2xl p-4 text-center space-y-2 transition">
-      <div class="w-10 h-10 mx-auto rounded-xl bg-[#050814] border border-white/10 flex items-center justify-center text-xl">
-        <i class="ph-bold ${s.icon}"></i>
-      </div>
-      <div>
-        <h4 class="font-extrabold text-xs text-white">${s.name}</h4>
-        <span class="text-[10px] text-slate-400 block">${s.desc}</span>
-      </div>
-      <span class="text-[11px] bg-blue-600/15 text-blue-400 border border-blue-500/20 font-mono font-bold px-2 py-0.5 rounded-full inline-block">$${s.cost.toFixed(2)}</span>
-    </div>
-  `).join('');
-}
-
-function renderAppServices() {
-  const grid = document.getElementById('appServicesGrid');
-  grid.innerHTML = services.map(s => `
-    <div class="portal-card rounded-2xl p-3.5 flex flex-col justify-between space-y-3">
-      <div>
-        <div class="flex items-center justify-between mb-2">
-          <div class="w-8 h-8 rounded-lg bg-[#050814] flex items-center justify-center text-lg border border-white/10">
-            <i class="ph-bold ${s.icon}"></i>
-          </div>
-          <span class="text-[11px] font-bold text-blue-400 font-mono">$${s.cost.toFixed(2)}</span>
-        </div>
-        <h4 class="font-extrabold text-white text-xs">${s.name}</h4>
-      </div>
-      <button onclick="buyNumber('${s.id}')" class="w-full btn-blue-pill text-white text-[11px] font-extrabold py-2 rounded-xl flex items-center justify-center gap-1">
-        Get Number
-      </button>
-    </div>
-  `).join('');
-}
-
-// Auth Handlers
-function openAuthModal(mode = 'login') {
-  authMode = mode;
-  switchAuthTab(mode);
-  document.getElementById('authModal').classList.remove('hidden');
-}
-
-function closeAuthModal() {
-  document.getElementById('authModal').classList.add('hidden');
-}
-
-function switchAuthTab(mode) {
-  authMode = mode;
-  const loginTab = document.getElementById('modalTabLogin');
-  const regTab = document.getElementById('modalTabRegister');
-  const submitBtn = document.getElementById('authSubmitBtn');
-
-  if (mode === 'login') {
-    loginTab.className = "flex-1 py-1.5 font-bold text-blue-400 border-b-2 border-blue-500 text-sm transition";
-    regTab.className = "flex-1 py-1.5 font-bold text-slate-400 border-b-2 border-transparent text-sm hover:text-slate-200 transition";
-    submitBtn.innerText = "Sign In";
-  } else {
-    regTab.className = "flex-1 py-1.5 font-bold text-blue-400 border-b-2 border-blue-500 text-sm transition";
-    loginTab.className = "flex-1 py-1.5 font-bold text-slate-400 border-b-2 border-transparent text-sm hover:text-slate-200 transition";
-    submitBtn.innerText = "Create Free Account";
-  }
-}
-
-document.getElementById('authForm').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const email = document.getElementById('authEmail').value;
-  const password = document.getElementById('authPassword').value;
-  const alertBox = document.getElementById('authAlert');
-  alertBox.classList.add('hidden');
-
-  const endpoint = authMode === 'login' ? '/api/auth/login' : '/api/auth/register';
-
-  try {
-    const res = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, password })
-    });
-    const data = await res.json();
-
-    if (!data.success) {
-      alertBox.innerText = data.error || 'Authentication failed';
-      alertBox.classList.remove('hidden');
-      return;
-    }
-
-    if (authMode === 'register') {
-      switchAuthTab('login');
-      alertBox.className = "p-3 rounded-xl text-xs bg-blue-500/10 border border-blue-500/30 text-blue-300 font-medium";
-      alertBox.innerText = "Account created with $5.00 bonus! Sign in below.";
-      alertBox.classList.remove('hidden');
-      return;
-    }
-
-    token = data.token;
-    localStorage.setItem('sms_token', token);
-    currentUser = data.user;
-    closeAuthModal();
-    showDashboardView();
-    loadUserOrders();
-  } catch (err) {
-    alertBox.innerText = 'Network error. Try again.';
-    alertBox.classList.remove('hidden');
-  }
-});
-
-function logout() {
-  localStorage.removeItem('sms_token');
-  token = null;
-  currentUser = null;
-  Object.values(pollingIntervals).forEach(clearInterval);
-  showLandingView();
-}
-
-async function loadUserProfile() {
-  try {
-    const res = await fetch('/api/auth/me', { headers: { 'Authorization': `Bearer ${token}` } });
-    const data = await res.json();
-    if (data.success) {
-      currentUser = data.user;
-      showDashboardView();
-    } else {
-      logout();
-    }
-  } catch (err) {
-    logout();
-  }
-}
-
-// Order & Poller Logic
-async function buyNumber(service) {
-  if (!token) return openAuthModal('login');
-  const countrySelect = document.getElementById('countrySelector');
-  const country = countrySelect ? countrySelect.value : 'usa';
-
-  try {
-    const res = await fetch('/api/numbers/buy', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-      body: JSON.stringify({ service, country })
-    });
-    const data = await res.json();
-    if (!data.success) return alert(data.error || 'Purchase failed');
-
-    loadUserProfile();
-    loadUserOrders();
-  } catch (err) {
-    alert('Purchase error');
-  }
-}
-
-async function loadUserOrders() {
-  if (!token) return;
-  try {
-    const res = await fetch('/api/numbers/my-orders', { headers: { 'Authorization': `Bearer ${token}` } });
-    const data = await res.json();
-    if (data.success) renderOrders(data.orders);
-  } catch (err) {
-    console.error(err);
-  }
-}
-
-function renderOrders(orders) {
-  const container = document.getElementById('activeOrdersList');
-  if (!orders || orders.length === 0) {
-    container.innerHTML = `
-      <div class="portal-card rounded-2xl p-6 text-center text-slate-400 text-xs">
-        No active orders. Rent a number above!
-      </div>
-    `;
+  if (filtered.length === 0) {
+    grid.innerHTML = `
+      <div class="col-span-full py-12 text-center text-slate-400">
+        <i class="ph ph-magnifying-glass text-4xl mb-2 text-slate-500"></i>
+        <p class="font-bold text-sm">No platforms found for "${searchTerm}".</p>
+        <p class="text-xs text-slate-500 mt-1">Try switching category or search term.</p>
+      </div>`;
     return;
   }
 
-  container.innerHTML = orders.map(o => {
-    const isPending = o.status === 'PENDING';
-    const isReceived = o.status === 'RECEIVED';
-
-    if (isPending && !pollingIntervals[o.id]) startLivePolling(o.id);
+  grid.innerHTML = filtered.map(s => {
+    const finalPrice = Math.max(0.25, (s.basePrice * cData.mult)).toFixed(2);
+    const stockCount = Math.floor(s.stock * (cData.mult > 0.8 ? 1 : 0.7));
 
     return `
-      <div class="portal-card ${isReceived ? 'border-blue-500/50 otp-received' : ''} rounded-2xl p-4 space-y-2.5">
-        <div class="flex items-center justify-between text-[11px]">
-          <span class="font-extrabold uppercase text-slate-300 font-mono">${o.service} • ${o.country}</span>
-          <span class="font-bold px-2 py-0.5 rounded-full font-mono ${
-            isReceived ? 'bg-blue-500/20 text-blue-300' : 
-            isPending ? 'bg-amber-500/20 text-amber-300' : 'bg-slate-800 text-slate-400'
-          }">${o.status}</span>
+      <div class="portal-card p-4 rounded-xl flex items-center justify-between group hover:border-sky-500/50 hover:bg-white/[0.07] transition-all duration-200">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 text-xl group-hover:scale-110 transition-transform">
+            <i class="ph ${s.icon}"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h4 class="font-bold text-white text-sm">${s.name}</h4>
+              ${s.popular ? '<span class="text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.2 rounded bg-sky-500/20 text-sky-300 border border-sky-500/30">Hot</span>' : ''}
+            </div>
+            <div class="flex items-center gap-2 text-xs text-slate-400 mt-0.5">
+              <span>${cData.flag} ${cData.code}</span>
+              <span>•</span>
+              <span class="text-emerald-400 font-mono">${s.rate} success</span>
+              <span>•</span>
+              <span class="text-slate-500 font-mono">${stockCount} pcs</span>
+            </div>
+          </div>
         </div>
 
-        <div class="flex items-center justify-between bg-[#050814] p-2.5 rounded-xl border border-white/5">
-          <span class="text-xs font-black text-white font-mono">${o.phone_number}</span>
-          <button onclick="copyToClipboard('${o.phone_number}')" class="text-slate-400 hover:text-blue-400 p-1">
-            <i class="ph-bold ph-copy text-base"></i>
+        <div class="flex items-center gap-3">
+          <div class="text-right">
+            <div class="text-[11px] text-slate-400 font-medium">Price</div>
+            <div class="font-mono font-bold text-sky-300 text-sm">$${finalPrice}</div>
+          </div>
+          <button onclick="handleBuyService('${s.id}', '${s.name}', ${finalPrice})" class="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-bold text-xs shadow-md shadow-sky-500/20 active:scale-95 transition-all">
+            Get Number
           </button>
         </div>
-
-        ${isReceived ? `
-          <div class="bg-blue-950/40 border border-blue-500/30 rounded-xl p-2.5 flex items-center justify-between">
-            <span class="text-base font-black text-white font-mono">${o.sms_code}</span>
-            <button onclick="copyToClipboard('${o.sms_code}')" class="btn-blue-pill text-white font-bold px-3 py-1 rounded-lg text-xs">
-              Copy OTP
-            </button>
-          </div>
-        ` : isPending ? `
-          <div class="space-y-1.5">
-            <div class="text-[11px] text-blue-300 bg-blue-500/10 p-2 rounded-xl font-mono flex items-center gap-1.5">
-              <i class="ph-bold ph-spinner animate-spin"></i> Waiting for SMS...
-            </div>
-            <button onclick="cancelAndRefund(${o.id})" class="w-full text-center text-[11px] text-rose-400 hover:text-rose-300 py-1 font-bold">
-              Cancel & Refund
-            </button>
-          </div>
-        ` : `
-          <div class="text-[10px] text-slate-500 font-mono text-center">Order closed (${o.status})</div>
-        `}
       </div>
     `;
   }).join('');
 }
 
-function startLivePolling(orderId) {
-  pollingIntervals[orderId] = setInterval(async () => {
-    try {
-      const res = await fetch(`/api/numbers/status/${orderId}`, { headers: { 'Authorization': `Bearer ${token}` } });
-      const data = await res.json();
-      if (data.success && data.order.status === 'RECEIVED') {
-        clearInterval(pollingIntervals[orderId]);
-        delete pollingIntervals[orderId];
-        loadUserOrders();
-      }
-    } catch (err) {
-      console.error(err);
-    }
-  }, 3000);
+// Live Listeners for Real-Time UI
+function setupLiveListeners() {
+  // Category Pill Buttons
+  document.querySelectorAll('.cat-btn, [data-category]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      document.querySelectorAll('.cat-btn, [data-category]').forEach(b => {
+        b.classList.remove('bg-sky-500', 'text-white', 'shadow-lg', 'shadow-sky-500/25', 'bg-blue-600');
+        b.classList.add('bg-white/5', 'text-slate-300');
+      });
+      btn.classList.add('bg-sky-500', 'text-white', 'shadow-lg', 'shadow-sky-500/25');
+      btn.classList.remove('bg-white/5', 'text-slate-300');
+
+      currentCategory = btn.dataset.category || btn.textContent.toLowerCase().trim();
+      if (currentCategory.includes('all')) currentCategory = 'all';
+      else if (currentCategory.includes('message') || currentCategory.includes('chat')) currentCategory = 'messaging';
+      else if (currentCategory.includes('social')) currentCategory = 'social';
+      else if (currentCategory.includes('ai')) currentCategory = 'ai';
+      else if (currentCategory.includes('dating')) currentCategory = 'dating';
+
+      renderServices();
+    });
+  });
+
+  // Country Selector Change
+  const countrySelect = document.getElementById('country-select');
+  if (countrySelect) {
+    countrySelect.addEventListener('change', () => {
+      renderServices();
+      const sel = countryRates[countrySelect.value] || countryRates['US'];
+      showToast(`Switched inventory to ${sel.flag} ${sel.name} (${sel.code})`, 'info');
+    });
+  }
+
+  // Instant Search
+  const searchInput = document.getElementById('service-search');
+  if (searchInput) {
+    searchInput.addEventListener('input', () => renderServices());
+  }
 }
 
-async function cancelAndRefund(orderId) {
-  if (!confirm('Cancel number and refund balance?')) return;
-  try {
-    const res = await fetch(`/api/numbers/cancel/${orderId}`, {
-      method: 'POST',
-      headers: { 'Authorization': `Bearer ${token}` }
-    });
-    const data = await res.json();
-    if (data.success) {
-      if (pollingIntervals[orderId]) {
-        clearInterval(pollingIntervals[orderId]);
-        delete pollingIntervals[orderId];
-      }
-      alert(data.message);
-      loadUserProfile();
-      loadUserOrders();
-    }
-  } catch (err) {
-    alert('Cancel error');
+// Purchase Handler
+async function handleBuyService(serviceId, serviceName, price) {
+  if (!authToken) {
+    openAuthModal('login');
+    showToast('Please sign in to order non-VoIP numbers.', 'info');
+    return;
   }
+
+  if (currentUser && currentUser.balance < price) {
+    openDepositModal();
+    showToast(`Insufficient balance ($${currentUser.balance.toFixed(2)}). Please top up at least $${(price - currentUser.balance).toFixed(2)}.`, 'error');
+    return;
+  }
+
+  const country = document.getElementById('country-select')?.value.toLowerCase() || 'us';
+
+  try {
+    showToast(`Allocating clean ${serviceName} line...`, 'info');
+    const res = await fetch(`${API_BASE}/orders/buy`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${authToken}`
+      },
+      body: JSON.stringify({ service: serviceId, country })
+    });
+
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data.error || 'Failed to acquire line');
+    }
+
+    showToast(`Number assigned: ${data.order.phone_number}`, 'success');
+    await refreshUserProfile();
+    startPollingActiveOrders();
+    
+    document.getElementById('active-orders-section')?.scrollIntoView({ behavior: 'smooth' });
+  } catch (err) {
+    showToast(err.message, 'error');
+  }
+}
+
+// Check JWT Auth State
+async function checkAuth() {
+  if (!authToken) {
+    renderLoggedOutNav();
+    return;
+  }
+
+  try {
+    await refreshUserProfile();
+    startPollingActiveOrders();
+  } catch (e) {
+    logout();
+  }
+}
+
+async function refreshUserProfile() {
+  if (!authToken) return;
+  const res = await fetch(`${API_BASE}/auth/me`, {
+    headers: { 'Authorization': `Bearer ${authToken}` }
+  });
+
+  if (!res.ok) throw new Error('Session expired');
+  currentUser = await res.json();
+  renderLoggedInNav(currentUser);
+}
+
+function renderLoggedInNav(user) {
+  const container = document.getElementById('nav-auth-container');
+  if (!container) return;
+
+  container.innerHTML = `
+    <div class="flex items-center gap-2 whitespace-nowrap">
+      <button onclick="openDepositModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-300 font-mono text-xs font-bold hover:bg-sky-500/20 transition-all">
+        <i class="ph ph-wallet text-sm text-sky-400"></i>
+        <span>$${user.balance.toFixed(2)}</span>
+        <i class="ph ph-plus-circle text-sky-400"></i>
+      </button>
+      <div class="text-xs text-slate-300 hidden md:block font-medium truncate max-w-[120px]">${user.email}</div>
+      <button onclick="logout()" title="Sign Out" class="p-1.5 rounded-full bg-white/5 hover:bg-white/10 text-slate-400 hover:text-rose-400 border border-white/10 transition-colors">
+        <i class="ph ph-sign-out text-base"></i>
+      </button>
+    </div>
+  `;
+}
+
+function renderLoggedOutNav() {
+  const container = document.getElementById('nav-auth-container');
+  if (!container) return;
+
+  container.innerHTML = `
+    <div class="flex items-center gap-2 whitespace-nowrap">
+      <button onclick="openAuthModal('login')" class="px-3.5 py-1.5 rounded-full text-xs font-bold text-slate-300 hover:text-white hover:bg-white/5 transition-all">
+        Sign In
+      </button>
+      <button onclick="openAuthModal('register')" class="btn-blue-pill px-4 py-1.5 rounded-full text-xs font-bold text-white shadow-md shadow-sky-500/20 active:scale-95 transition-all">
+        Get Started
+      </button>
+    </div>
+  `;
+}
+
+// Active Orders & OTP Polling Engine
+function startPollingActiveOrders() {
+  if (activePollingInterval) clearInterval(activePollingInterval);
+  fetchActiveOrders();
+  activePollingInterval = setInterval(fetchActiveOrders, 3000);
+}
+
+async function fetchActiveOrders() {
+  if (!authToken) return;
+
+  try {
+    const res = await fetch(`${API_BASE}/orders/active`, {
+      headers: { 'Authorization': `Bearer ${authToken}` }
+    });
+
+    if (!res.ok) return;
+    const data = await res.json();
+    renderActiveOrders(data.orders || []);
+  } catch (err) {
+    console.error('Polling error:', err);
+  }
+}
+
+function renderActiveOrders(orders) {
+  const container = document.getElementById('active-orders-container');
+  const section = document.getElementById('active-orders-section');
+  if (!container) return;
+
+  if (orders.length === 0) {
+    if (section) section.classList.add('hidden');
+    return;
+  }
+
+  if (section) section.classList.remove('hidden');
+
+  container.innerHTML = orders.map(ord => {
+    const expiresAt = new Date(ord.expires_at).getTime();
+    const now = Date.now();
+    const remainingSec = Math.max(0, Math.floor((expiresAt - now) / 1000));
+    const mins = Math.floor(remainingSec / 60);
+    const secs = remainingSec % 60;
+    const timeFormatted = `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+    const hasOtp = !!ord.sms_code;
+
+    return `
+      <div class="portal-card p-5 rounded-2xl border border-sky-500/30 bg-slate-900/60 shadow-xl relative overflow-hidden">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-sky-500/20 border border-sky-500/30 flex items-center justify-center text-sky-400 text-xl font-bold">
+              <i class="ph ph-device-mobile"></i>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-white text-base uppercase">${ord.service}</span>
+                <span class="text-xs px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 font-mono">${ord.country.toUpperCase()}</span>
+              </div>
+              <div class="text-xs text-slate-400 font-mono">Order #${ord.id} • $${ord.price.toFixed(2)}</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <div class="px-3 py-1 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-400 font-mono text-xs flex items-center gap-1.5">
+              <i class="ph ph-timer animate-spin"></i>
+              <span>${timeFormatted}</span>
+            </div>
+            ${!hasOtp ? `
+              <button onclick="handleCancelOrder(${ord.id})" class="px-2.5 py-1 rounded-lg bg-rose-500/10 border border-rose-500/20 text-rose-400 hover:bg-rose-500/20 text-xs font-bold transition-all">
+                Cancel & Refund
+              </button>
+            ` : ''}
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 p-3.5 rounded-xl bg-black/40 border border-white/5">
+          <div>
+            <div class="text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-1">Virtual Phone Number</div>
+            <div class="flex items-center justify-between bg-white/5 px-3 py-2 rounded-lg border border-white/5">
+              <span class="font-mono text-base font-bold text-white select-all">${ord.phone_number}</span>
+              <button onclick="copyToClipboard('${ord.phone_number}', 'Phone number copied!')" class="text-sky-400 hover:text-sky-300 text-sm p-1">
+                <i class="ph ph-copy"></i>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-1">Incoming Verification Code</div>
+            <div class="flex items-center justify-between ${hasOtp ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300 animate-pulse' : 'bg-white/5 border-white/5 text-slate-400'} px-3 py-2 rounded-lg border">
+              <span class="font-mono text-base font-bold select-all tracking-wider">
+                ${hasOtp ? ord.sms_code : '<span class="text-xs text-sky-400 animate-pulse flex items-center gap-1.5"><i class="ph ph-spinner animate-spin"></i> Waiting for SMS...</span>'}
+              </span>
+              ${hasOtp ? `
+                <button onclick="copyToClipboard('${ord.sms_code}', 'OTP Code copied!')" class="text-emerald-400 hover:text-emerald-300 text-sm p-1">
+                  <i class="ph ph-copy font-bold"></i>
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// Cancel & Refund
+async function handleCancelOrder(orderId) {
+  if (!confirm('Are you sure you want to cancel this order? The full amount will be refunded immediately.')) return;
+
+  try {
+    const res = await fetch(`${API_BASE}/orders/${orderId}/cancel`, {
+      method: 'POST',
+      headers: { 'Authorization': `Bearer ${authToken}` }
+    });
+
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Failed to cancel order');
+
+    showToast('Order cancelled and fully refunded!', 'success');
+    await refreshUserProfile();
+    fetchActiveOrders();
+  } catch (err) {
+    showToast(err.message, 'error');
+  }
+}
+
+// Auth Modal
+function openAuthModal(tab = 'login') {
+  const modal = document.getElementById('auth-modal');
+  if (!modal) return;
+  modal.classList.remove('hidden');
+  switchAuthTab(tab);
+}
+
+function closeAuthModal() {
+  const modal = document.getElementById('auth-modal');
+  if (modal) modal.classList.add('hidden');
+}
+
+function switchAuthTab(tab) {
+  const loginTab = document.getElementById('tab-login');
+  const regTab = document.getElementById('tab-register');
+  const loginForm = document.getElementById('form-login');
+  const regForm = document.getElementById('form-register');
+
+  if (tab === 'login') {
+    loginTab?.classList.add('border-sky-500', 'text-sky-400');
+    loginTab?.classList.remove('border-transparent', 'text-slate-400');
+    regTab?.classList.remove('border-sky-500', 'text-sky-400');
+    regTab?.classList.add('border-transparent', 'text-slate-400');
+    loginForm?.classList.remove('hidden');
+    regForm?.classList.add('hidden');
+  } else {
+    regTab?.classList.add('border-sky-500', 'text-sky-400');
+    regTab?.classList.remove('border-transparent', 'text-slate-400');
+    loginTab?.classList.remove('border-sky-500', 'text-sky-400');
+    loginTab?.classList.add('border-transparent', 'text-slate-400');
+    regForm?.classList.remove('hidden');
+    loginForm?.classList.add('hidden');
+  }
+}
+
+async function handleLoginSubmit(e) {
+  e.preventDefault();
+  const email = document.getElementById('login-email').value;
+  const password = document.getElementById('login-password').value;
+
+  try {
+    const res = await fetch(`${API_BASE}/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password })
+    });
+
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Login failed');
+
+    authToken = data.token;
+    localStorage.setItem('auth_token', authToken);
+    currentUser = data.user;
+    closeAuthModal();
+    renderLoggedInNav(currentUser);
+    startPollingActiveOrders();
+    showToast('Signed in successfully!', 'success');
+  } catch (err) {
+    showToast(err.message, 'error');
+  }
+}
+
+async function handleRegisterSubmit(e) {
+  e.preventDefault();
+  const email = document.getElementById('reg-email').value;
+  const password = document.getElementById('reg-password').value;
+
+  try {
+    const res = await fetch(`${API_BASE}/auth/register`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password })
+    });
+
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Registration failed');
+
+    authToken = data.token;
+    localStorage.setItem('auth_token', authToken);
+    currentUser = data.user;
+    closeAuthModal();
+    renderLoggedInNav(currentUser);
+    startPollingActiveOrders();
+    showToast('Account created with $1.00 starting balance!', 'success');
+  } catch (err) {
+    showToast(err.message, 'error');
+  }
+}
+
+function logout() {
+  authToken = null;
+  currentUser = null;
+  localStorage.removeItem('auth_token');
+  if (activePollingInterval) clearInterval(activePollingInterval);
+  renderLoggedOutNav();
+  const section = document.getElementById('active-orders-section');
+  if (section) section.classList.add('hidden');
+  showToast('Signed out.', 'info');
 }
 
 // Deposit Modal
-function openDepositModal() { document.getElementById('depositModal').classList.remove('hidden'); }
-function closeDepositModal() { document.getElementById('depositModal').classList.add('hidden'); }
+function openDepositModal() {
+  if (!authToken) {
+    openAuthModal('login');
+    return;
+  }
+  const modal = document.getElementById('deposit-modal');
+  if (modal) modal.classList.remove('hidden');
+}
 
-async function depositFunds(amount) {
+function closeDepositModal() {
+  const modal = document.getElementById('deposit-modal');
+  if (modal) modal.classList.add('hidden');
+}
+
+async function handleDeposit(amount) {
   try {
-    const res = await fetch('/api/auth/deposit', {
+    const res = await fetch(`${API_BASE}/wallet/deposit`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${authToken}`
+      },
       body: JSON.stringify({ amount })
     });
+
     const data = await res.json();
-    if (data.success) {
-      closeDepositModal();
-      loadUserProfile();
-    }
+    if (!res.ok) throw new Error(data.error || 'Deposit failed');
+
+    showToast(`Successfully added $${amount.toFixed(2)} to your balance!`, 'success');
+    closeDepositModal();
+    await refreshUserProfile();
   } catch (err) {
-    alert('Deposit error');
+    showToast(err.message, 'error');
   }
 }
 
-function copyToClipboard(text) {
+function copyToClipboard(text, msg = 'Copied to clipboard!') {
   navigator.clipboard.writeText(text);
-  alert('Copied: ' + text);
+  showToast(msg, 'success');
+}
+
+function showToast(message, type = 'info') {
+  const container = document.getElementById('toast-container');
+  if (!container) return;
+
+  const toast = document.createElement('div');
+  const colors = {
+    success: 'border-emerald-500/40 bg-emerald-950/80 text-emerald-200',
+    error: 'border-rose-500/40 bg-rose-950/80 text-rose-200',
+    info: 'border-sky-500/40 bg-slate-900/90 text-sky-200'
+  };
+
+  const icons = {
+    success: 'ph-check-circle',
+    error: 'ph-x-circle',
+    info: 'ph-info'
+  };
+
+  toast.className = `flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-xl backdrop-blur-md transition-all duration-300 transform translate-y-2 opacity-0 text-xs font-bold ${colors[type] || colors.info}`;
+  toast.innerHTML = `<i class="ph ${icons[type] || icons.info} text-base"></i><span>${message}</span>`;
+
+  container.appendChild(toast);
+  requestAnimationFrame(() => {
+    toast.classList.remove('translate-y-2', 'opacity-0');
+  });
+
+  setTimeout(() => {
+    toast.classList.add('opacity-0', 'translate-y-2');
+    setTimeout(() => toast.remove(), 300);
+  }, 4000);
 }
