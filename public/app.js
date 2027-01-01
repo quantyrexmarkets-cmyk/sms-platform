@@ -76,42 +76,40 @@ function renderServices() {
 
   grid.innerHTML = filtered.map(s => {
     const finalPrice = Math.max(0.25, (s.basePrice * cData.mult)).toFixed(2);
-    const stockCount = Math.floor(s.stock * (cData.mult > 0.8 ? 1 : 0.7));
     const brandfetchUrl = `https://cdn.brandfetch.io/domain/${s.domain}/w/400/h/400?c=1id_Qq7SAlGjO-33jE5`;
 
     return `
-      <div class="portal-card p-3.5 sm:p-4 rounded-2xl flex items-center justify-between group hover:border-blue-500/40 hover:bg-white/[0.06] transition-all duration-200">
-        <div class="flex items-center gap-3">
-          <!-- Official Brandfetch Logo Container -->
-          <div class="w-11 h-11 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center flex-shrink-0 group-hover:border-blue-500/40 group-hover:bg-white/[0.08] p-2 transition-all overflow-hidden">
+      <div class="portal-card p-3.5 sm:p-4 rounded-2xl flex items-center justify-between hover:border-blue-500/40 hover:bg-white/[0.06] transition-all duration-200">
+        <!-- Left: Crisp Logo + Title & Status -->
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div class="w-11 h-11 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center flex-shrink-0 p-2 overflow-hidden shadow-inner">
             <img src="${brandfetchUrl}"
                  alt="${s.name}"
-                 class="w-full h-full object-contain rounded-md drop-shadow-sm"
+                 class="w-full h-full object-contain rounded-md"
                  loading="lazy"
                  onerror="this.onerror=null;this.src='https://icons.duckduckgo.com/ip3/${s.domain}.ico';" />
           </div>
-          <div>
-            <div class="flex items-center gap-1.5">
-              <h4 class="font-bold text-white text-sm leading-tight">${s.name}</h4>
-              ${s.popular ? '<span class="text-[9px] uppercase font-bold tracking-wider px-1.5 py-0.2 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">Hot</span>' : ''}
+          <div class="truncate">
+            <div class="flex items-center gap-2">
+              <h4 class="font-bold text-white text-sm tracking-tight truncate">${s.name}</h4>
+              ${s.popular ? '<span class="text-[9px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30">Hot</span>' : ''}
             </div>
-            <div class="flex items-center gap-1.5 text-xs text-slate-400 mt-1">
-              <span class="font-mono text-slate-300">${cData.flag} ${cData.code}</span>
-              <span>•</span>
-              <span class="text-emerald-400 font-mono">${s.rate}</span>
-              <span>•</span>
-              <span class="text-slate-500 font-mono">${stockCount} pcs</span>
+            <div class="flex items-center gap-2 text-xs mt-1">
+              <span class="inline-flex items-center gap-1.5 text-[11px] text-emerald-400 font-medium">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                In Stock
+              </span>
+              <span class="text-slate-600">•</span>
+              <span class="text-[11px] text-slate-400 font-medium">Non-VoIP</span>
             </div>
           </div>
         </div>
 
-        <div class="flex items-center gap-3">
-          <div class="text-right">
-            <div class="text-[10px] text-slate-400 uppercase font-semibold">Price</div>
-            <div class="font-mono font-bold text-blue-300 text-sm">$${finalPrice}</div>
-          </div>
-          <button onclick="handleBuyService('${s.id}', '${s.name}', ${finalPrice})" class="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md shadow-blue-500/20 active:scale-95 transition-all">
-            Get Number
+        <!-- Right: Clean Price & Get Button -->
+        <div class="flex items-center gap-3 flex-shrink-0 pl-3">
+          <span class="font-mono font-bold text-blue-300 text-base sm:text-lg">$${finalPrice}</span>
+          <button onclick="handleBuyService('${s.id}', '${s.name}', ${finalPrice})" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md shadow-blue-500/20 active:scale-95 transition-all">
+            Get
           </button>
         </div>
       </div>
