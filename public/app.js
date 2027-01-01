@@ -1,5 +1,5 @@
 const USD_TO_NGN = 1550;
-// AuthKel Portal - Real-Time Engine with Brandfetch Official Brand CDN
+// Numify - Real-Time Engine with Brandfetch Official Brand CDN
 const API_BASE = '/api';
 let authToken = localStorage.getItem('auth_token') || null;
 let currentUser = null;

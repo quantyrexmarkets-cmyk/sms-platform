@@ -1,71 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <!-- Light Blue Gradient for K and Trails -->
-    <linearGradient id="lightBlueGrad" x1="260" y1="160" x2="450" y2="400" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#7dd3fc" />
-      <stop offset="45%" stop-color="#38bdf8" />
-      <stop offset="100%" stop-color="#0284c7" />
+    <linearGradient id="numifyCyan" x1="12" y1="12" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
     </linearGradient>
-
-    <!-- Crisp Platinum White Gradient for A -->
-    <linearGradient id="pureWhiteGrad" x1="90" y1="150" x2="280" y2="400" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#ffffff" />
-      <stop offset="50%" stop-color="#f8fafc" />
-      <stop offset="100%" stop-color="#cbd5e1" />
+    <linearGradient id="numifyWhite" x1="18" y1="14" x2="46" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
     </linearGradient>
-
-    <!-- Orbit Swoosh: Light Blue to Pure White -->
-    <linearGradient id="swooshGrad" x1="50" y1="360" x2="480" y2="180" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.8" />
-      <stop offset="35%" stop-color="#38bdf8" />
-      <stop offset="80%" stop-color="#ffffff" />
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.2" />
-    </linearGradient>
-
-    <!-- Airplane Gradient -->
-    <linearGradient id="planeGrad" x1="340" y1="90" x2="470" y2="180" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#ffffff" />
-      <stop offset="60%" stop-color="#f0f9ff" />
-      <stop offset="100%" stop-color="#bae6fd" />
-    </linearGradient>
-
-    <!-- Soft Cyan Glow Filter -->
-    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
     </filter>
   </defs>
 
-  <!-- Ambient background glow behind the emblem (NO border) -->
-  <circle cx="260" cy="270" r="160" fill="#38bdf8" fill-opacity="0.08" filter="blur(35px)" />
+  <!-- Left Stem -->
+  <rect x="12" y="12" width="10" height="40" rx="5" fill="url(#numifyCyan)"/>
 
-  <!-- Bold Stylized "K" (Light Blue) -->
-  <path d="M260 175H312V265L392 175H458L354 285L466 395H396L312 305V395H260V175Z" 
-        fill="url(#lightBlueGrad)" />
+  <!-- High-Tech Diagonal Pulse -->
+  <path d="M19 14C21.5 12 25 12.5 27 15.5L42 39C44 42 41.5 46 38 46C35.5 46 33.5 44.5 32 42L17 18.5C15.5 16 16.5 13.5 19 14Z" fill="url(#numifyWhite)"/>
 
-  <!-- Bold Stylized "A" (Crisp White, Layered in Front) -->
-  <path d="M72 395L182 145H248L328 395H268L250 332H154L132 395H72ZM170 280H234L202 178L170 280Z" 
-        fill="url(#pureWhiteGrad)" 
-        filter="drop-shadow(0px 8px 14px rgba(0,0,0,0.5))" />
+  <!-- Right Stem -->
+  <rect x="42" y="12" width="10" height="40" rx="5" fill="url(#numifyCyan)"/>
 
-  <!-- Speed Motion Trails behind plane -->
-  <path d="M275 168L345 132M290 186L358 150M308 202L370 166" 
-        stroke="#38bdf8" stroke-width="4" stroke-linecap="round" opacity="0.9" filter="url(#softGlow)" />
-
-  <!-- 3D Orbiting Swoosh Ring -->
-  <path d="M52 340C60 385 130 412 230 376C330 340 422 272 470 200C476 190 466 182 448 190C402 254 314 316 220 348C140 376 80 358 68 325C64 314 54 320 52 340Z" 
-        fill="url(#swooshGrad)" 
-        filter="url(#softGlow)" />
-
-  <!-- Origami Paper Plane (Ascending Top-Right) -->
-  <g filter="url(#softGlow)">
-    <path d="M346 138L464 94L408 210L382 164L346 138Z" fill="url(#planeGrad)" />
-    <!-- Wing Fold Under-Shading -->
-    <path d="M382 164L464 94L408 210L382 164Z" fill="#38bdf8" fill-opacity="0.35" />
-    <!-- Crease Line -->
-    <path d="M346 138L464 94M382 164L464 94" stroke="#0284c7" stroke-width="1.6" />
-  </g>
+  <!-- Cellular Signal Dot Accent -->
+  <circle cx="47" cy="17" r="3" fill="#ffffff" filter="url(#glow)"/>
 </svg>
