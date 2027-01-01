@@ -123,44 +123,57 @@
   </div>
 
   <!-- LIVE SERVICES CATALOG -->
+  <!-- LIVE SERVICES CATALOG -->
   <section id="services" class="py-10 px-4 max-w-6xl mx-auto">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
       <div>
-        <div class="badge-pill bg-blue-500/10 text-blue-400 border border-blue-500/20 mb-1.5">
+        <div class="badge-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-500/10 text-blue-400 border border-blue-500/20 mb-2">
           <i class="ph-bold ph-broadcast"></i> Instant Stock Gateway
         </div>
-        <h2 class="text-2xl font-black text-white">Select Your Platform</h2>
+        <h2 class="text-2xl sm:text-3xl font-black text-white">Select Your Platform</h2>
       </div>
 
-      <!-- Country Selector -->
+      <!-- Live Country Dropdown -->
       <div class="flex items-center gap-2">
-        <label class="text-xs font-bold text-sky-100/80">Country:</label>
-        <select id="country-select" onchange="renderServices()" class="portal-card border border-slate-700/80 rounded-xl px-3 py-1.5 text-xs font-bold text-white focus:outline-none">
-          <option value="us">🇺🇸 United States (+1)</option>
-          <option value="gb">🇬🇧 United Kingdom (+44)</option>
-          <option value="ng">🇳🇬 Nigeria (+234)</option>
-          <option value="ke">🇰🇪 Kenya (+254)</option>
-          <option value="de">🇩🇪 Germany (+49)</option>
-          <option value="nl">🇳🇱 Netherlands (+31)</option>
-          <option value="br">🇧🇷 Brazil (+55)</option>
-          <option value="in">🇮🇳 India (+91)</option>
+        <span class="text-xs font-bold text-slate-400">Country:</span>
+        <select id="country-select" onchange="onCountryChange(this.value)" class="portal-card bg-slate-900/90 text-white font-bold text-xs px-3.5 py-2 rounded-xl border border-white/10 focus:outline-none focus:border-blue-500">
+          <option value="US">🇺🇸 United States (+1)</option>
+          <option value="GB">🇬🇧 United Kingdom (+44)</option>
+          <option value="NG">🇳🇬 Nigeria (+234)</option>
+          <option value="KE">🇰🇪 Kenya (+254)</option>
+          <option value="DE">🇩🇪 Germany (+49)</option>
+          <option value="NL">🇳🇱 Netherlands (+31)</option>
+          <option value="BR">🇧🇷 Brazil (+55)</option>
+          <option value="IN">🇮🇳 India (+91)</option>
         </select>
       </div>
     </div>
 
-    <!-- Category Tabs -->
-    <div class="flex items-center gap-2 overflow-x-auto pb-2.5 mb-5 text-xs font-bold">
-      <button onclick="filterCategory('all')" class="cat-btn px-3.5 py-1.5 rounded-full bg-blue-600 text-white" data-cat="all">All</button>
-      <button onclick="filterCategory('messaging')" class="cat-btn px-3.5 py-1.5 rounded-full portal-card text-sky-100/80 border border-slate-800" data-cat="messaging">Messaging</button>
-      <button onclick="filterCategory('social')" class="cat-btn px-3.5 py-1.5 rounded-full portal-card text-sky-100/80 border border-slate-800" data-cat="social">Social</button>
-      <button onclick="filterCategory('ai')" class="cat-btn px-3.5 py-1.5 rounded-full portal-card text-sky-100/80 border border-slate-800" data-cat="ai">AI Tools</button>
-      <button onclick="filterCategory('dating')" class="cat-btn px-3.5 py-1.5 rounded-full portal-card text-sky-100/80 border border-slate-800" data-cat="dating">Dating</button>
+    <!-- Category Filter Buttons -->
+    <div class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none mb-6">
+      <button onclick="setCategory('all', this)" class="cat-pill active px-4 py-1.5 rounded-full text-xs font-bold bg-blue-600 text-white shadow-lg shadow-blue-500/25 transition-all whitespace-nowrap">
+        All
+      </button>
+      <button onclick="setCategory('messaging', this)" class="cat-pill px-4 py-1.5 rounded-full text-xs font-bold bg-white/5 text-slate-300 hover:text-white hover:bg-white/10 transition-all whitespace-nowrap border border-white/5">
+        Messaging
+      </button>
+      <button onclick="setCategory('social', this)" class="cat-pill px-4 py-1.5 rounded-full text-xs font-bold bg-white/5 text-slate-300 hover:text-white hover:bg-white/10 transition-all whitespace-nowrap border border-white/5">
+        Social
+      </button>
+      <button onclick="setCategory('ai', this)" class="cat-pill px-4 py-1.5 rounded-full text-xs font-bold bg-white/5 text-slate-300 hover:text-white hover:bg-white/10 transition-all whitespace-nowrap border border-white/5">
+        AI Tools
+      </button>
+      <button onclick="setCategory('dating', this)" class="cat-pill px-4 py-1.5 rounded-full text-xs font-bold bg-white/5 text-slate-300 hover:text-white hover:bg-white/10 transition-all whitespace-nowrap border border-white/5">
+        Dating
+      </button>
     </div>
 
-    <!-- Dynamic Services Grid -->
-    <div id="service-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+    <!-- Live Services Grid Container -->
+    <div id="services-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 min-h-[200px]">
+      <!-- Dynamically filled by app.js -->
+    </div>
   </section>
-  <!-- HOW IT WORKS -->
+
   <section id="how-it-works" class="py-14 px-4 max-w-6xl mx-auto border-t border-slate-800/60">
     <div class="text-center max-w-xl mx-auto mb-10">
       <div class="badge-pill bg-blue-500/10 text-blue-400 border border-blue-500/20 mb-1.5">
