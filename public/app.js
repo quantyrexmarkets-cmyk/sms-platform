@@ -1,3 +1,4 @@
+const USD_TO_NGN = 1550;
 // AuthKel Portal - Real-Time Engine with Brandfetch Official Brand CDN
 const API_BASE = '/api';
 let authToken = localStorage.getItem('auth_token') || null;
@@ -76,6 +77,7 @@ function renderServices() {
 
   grid.innerHTML = filtered.map(s => {
     const finalPrice = Math.max(0.25, (s.basePrice * cData.mult)).toFixed(2);
+    const ngnPrice = Math.round(Number(finalPrice) * USD_TO_NGN);
     const brandfetchUrl = `https://cdn.brandfetch.io/domain/${s.domain}/w/400/h/400?c=1id_Qq7SAlGjO-33jE5`;
 
     return `
@@ -105,9 +107,12 @@ function renderServices() {
           </div>
         </div>
 
-        <!-- Right: Clean Price & Get Button -->
-        <div class="flex items-center gap-3 flex-shrink-0 pl-3">
-          <span class="font-mono font-bold text-blue-300 text-base sm:text-lg">$${finalPrice}</span>
+        <!-- Right: NGN Price Tag + Base USD & Get Button -->
+        <div class="flex items-center gap-3 flex-shrink-0 pl-2">
+          <div class="text-right">
+            <div class="font-mono font-black text-emerald-400 text-sm sm:text-base leading-tight">₦${ngnPrice.toLocaleString()}</div>
+            <div class="text-[10px] text-slate-400 font-mono mt-0.5">$${finalPrice}</div>
+          </div>
           <button onclick="handleBuyService('${s.id}', '${s.name}', ${finalPrice})" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md shadow-blue-500/20 active:scale-95 transition-all">
             Get
           </button>
